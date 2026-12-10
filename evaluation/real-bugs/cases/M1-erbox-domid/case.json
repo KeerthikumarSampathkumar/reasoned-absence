@@ -1,0 +1,7 @@
+{
+  "id": "M1", "project": "mermaid", "commit": "6fe6cf71c",
+  "url": "https://github.com/mermaid-js/mermaid/commit/6fe6cf71c",
+  "title": "fix: use nullish coalescing fallback for domId in erBox shape",
+  "what_went_wrong": "node.domId is optional because it is not yet assigned when the node is created. erBox built the id `node.domId + '-background'`, producing \"undefined-background\", and set the element id to undefined.",
+  "absence_kind": "Value not yet assigned (Pending) used in a string"
+}
