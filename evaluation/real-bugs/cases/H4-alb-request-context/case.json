@@ -1,0 +1,7 @@
+{
+  "id": "H4", "project": "hono", "commit": "7ebf8544",
+  "url": "https://github.com/honojs/hono/commit/7ebf8544",
+  "title": "fix(adapter/aws-lambda): add alb event requestContext undefined check for testing convenience (#3691)",
+  "what_went_wrong": "Incoming Lambda events were typed with a required requestContext. Test events without it crashed in Object.hasOwn(event.requestContext, 'elb').",
+  "absence_kind": "Malformed incoming event (field typed as required)"
+}
