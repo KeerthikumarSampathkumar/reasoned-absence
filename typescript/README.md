@@ -151,23 +151,58 @@ decode<{ email: string | Absent<"Withheld"> }>(text); // the reason survives
 
 Unrecognised reasons from other services are decoded as `Unknown`, never trusted blindly.
 
+## Lint rules
+
+Two problems are outside what TypeScript's type checker can see, so the package includes
+ESLint rules for them (ESLint 9 or later, flat config):
+
+```js
+// eslint.config.js
+import tsParser from "@typescript-eslint/parser";
+import reasonedAbsence from "reasoned-absence/eslint";
+
+export default [
+  { files: ["**/*.ts"], languageOptions: { parser: tsParser } },
+  reasonedAbsence.configs.recommended,
+  {
+    rules: {
+      // list the libraries whose results you do not trust ("/*" matches a prefix)
+      "reasoned-absence/no-unchecked-import": ["error", { modules: ["legacy-lib", "@old/*"] }],
+    },
+  },
+];
+```
+
+| Rule | What it reports |
+| --- | --- |
+| `no-unchecked-import` | A call into a listed module that is not wrapped in `fromNullable(...)` or imported through `wrapUnchecked(...)`. Closes the gap where a library's type definitions wrongly promise a value. |
+| `no-catch-all-in-policy` | A `catch` block inside a `withPolicy` body that never rethrows, which could swallow a policy's propagate signal. |
+
+```
+5:23  error  'lookup' comes from the unchecked module 'legacy-lib' and may return null or undefined.
+             Wrap the call: fromNullable(lookup(...), "lookup"), or import it through wrapUnchecked
+```
+
 ## Limits
 
 - **`any` switches the checks off.** Values typed `any` are not checked. Enable the
   `@typescript-eslint/no-unsafe-*` rules, and wrap untyped libraries with `wrapUnchecked`.
-- **Calling an unchecked library directly is not caught.** If its type definitions claim it never
-  returns `null`, TypeScript believes them. A lint rule that enforces the adapter is planned.
+- **Unchecked libraries must be listed.** `no-unchecked-import` only knows about the modules you
+  list. Without the lint rule, TypeScript trusts a library's type definitions.
+- **The lint rules read syntax, not types.** They follow imports and `require` calls in each file;
+  a function from an unchecked module passed around through other files is not traced.
 - **Narrowing a copy does not narrow the original** (`const v = u; if (isPresent(v)) u.name` is
   refused). This is TypeScript's behaviour.
 - **`match` refuses handlers for reasons a value can never have**, flagging stale code.
-- **Policies use exceptions internally.** Do not catch every exception inside a `withPolicy` body
-  without rethrowing, and do not call `use` after the body has returned.
+- **Policies use exceptions internally.** Do not call `use` after the body has returned (for
+  example in a timer callback). `no-catch-all-in-policy` catches the common mistake of a
+  `catch` block that swallows the signal; it does not check promise `.catch()` handlers.
 
 ## Tests
 
 ```
 npm install
-npm test                     # 39 tests: examples, security, runtime scenarios
+npm test                     # 63 tests: examples, security, runtime scenarios, lint rules
 npm run typecheck:tests      # the rejected examples must fail to compile where marked
 npm run fuzz                 # randomised soundness test (about a minute)
 ```
