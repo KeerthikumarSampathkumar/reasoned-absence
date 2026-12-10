@@ -1,0 +1,7 @@
+{
+  "id": "E5", "project": "excalidraw", "commit": "4d5f00ff",
+  "url": "https://github.com/excalidraw/excalidraw/commit/4d5f00ff",
+  "title": "fix: don't crash on drop highlighted text onto canvas (#4890)",
+  "what_went_wrong": "Dropping selected text (not a file) left dataTransfer.files empty. files[0] was undefined and was passed on as a file, which crashed.",
+  "absence_kind": "Empty list from a platform event (built-in index)"
+}
