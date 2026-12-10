@@ -1,0 +1,7 @@
+{
+  "id": "E1", "project": "excalidraw", "commit": "e940aeb1",
+  "url": "https://github.com/excalidraw/excalidraw/commit/e940aeb1",
+  "title": "fix: updateWysiwygStyle updatedElement is undefined TypeError (#4980)",
+  "what_went_wrong": "The scene lookup could find no element (or no scene). The result was cast with `as ExcalidrawTextElement`, which hid the null, and destructuring it crashed.",
+  "absence_kind": "Own lookup result hidden by a type cast (as)"
+}
