@@ -2,8 +2,9 @@
 
 **Keerthikumar Sampathkumar**
 Independent Researcher, Chengalpattu, India · <derer07@gmail.com>
+ORCID: [0009-0005-5615-015X](https://orcid.org/0009-0005-5615-015X)
 
-Version 0.1 · 9 December 2026
+Version 0.1 · 9 December 2026 · DOI: [10.5281/zenodo.25045019](https://doi.org/10.5281/zenodo.25045019)
 
 ## Abstract
 
