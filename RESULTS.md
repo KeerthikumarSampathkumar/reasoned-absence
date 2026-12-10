@@ -132,7 +132,28 @@ Differences from the Python prototype:
   generated programs), which flags stale code but is stricter than the prototype.
 - **Values typed `any` bypass all checks**, as with every TypeScript type-level technique.
 
-## 7. Steps toward a paper
+## 7. Real bugs (phase 3, 10 December 2026)
+
+13 real, already-fixed null and undefined bugs from Hono, Excalidraw and Mermaid were extracted
+and checked with TypeScript, typescript-eslint and Reasoned Absence 0.3.0 (unchanged). Full
+method, cases and per-case reasons: [evaluation/real-bugs](evaluation/real-bugs/RESULTS.md).
+
+| Tool | Bugs caught (of 13) |
+| --- | --- |
+| TypeScript strict | 0 |
+| TypeScript strictest (`noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`) | 2 + 1 partial |
+| typescript-eslint `strictTypeChecked` | 1 + 3 indirect |
+| Reasoned Absence (TypeScript strict + its lint rules) | 4, of which 3 were missed by every other tool |
+| Reasoned Absence + TypeScript strictest | 6 + 1 partial |
+| All of the above together | 10 |
+
+Missed by everything: a cast that removes an absence (E1), a wrong type in the project's own
+code (H2), and a missing nested field in incoming data (H4). No false alarms; 6 places where an
+existing `if (!x)` or `x?.` check stopped detecting absence and had to be rewritten, all
+reported by TypeScript. Main limitation: one person chose, converted and reviewed the bugs, so
+an independent conversion is needed before publication.
+
+## 8. Steps toward a paper
 
 1. Formalise the core calculus and prove soundness in Coq or Lean.
 2. Build a real implementation: a TypeScript checker (fastest) or a Kotlin/Java compiler
