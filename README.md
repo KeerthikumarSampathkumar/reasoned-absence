@@ -1,5 +1,7 @@
 # Reasoned Absence
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25045019.svg)](https://doi.org/10.5281/zenodo.25045019)
+
 **Null values that say why they are missing, and a checker that makes sure every reason is handled.**
 
 Null pointer exceptions happen because one value, `null`, stands for many different situations
@@ -73,12 +75,15 @@ Please open an issue, or email the author. See [CONTRIBUTING.md](CONTRIBUTING.md
 
 ## Citing
 
-See [CITATION.cff](CITATION.cff), or use the "Cite this repository" button on GitHub.
+Sampathkumar, K. (2026). *Reasoned Absence: null values that carry a reason and an origin* (Version 0.1.0). Zenodo. https://doi.org/10.5281/zenodo.25045019
+
+See also [CITATION.cff](CITATION.cff), or use the "Cite this repository" button on GitHub.
 
 ## License
 
 Code: [Apache License 2.0](LICENSE). Concept note and documentation:
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
-Author: Keerthikumar Sampathkumar, Independent Researcher, Chengalpattu, India.
+Author: Keerthikumar Sampathkumar, Independent Researcher, Chengalpattu, India
+([ORCID 0009-0005-5615-015X](https://orcid.org/0009-0005-5615-015X)).
 Developed with the assistance of Claude (Anthropic); see the concept note's acknowledgements.
