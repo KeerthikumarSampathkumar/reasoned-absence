@@ -1,0 +1,7 @@
+{
+  "id": "E4", "project": "excalidraw", "commit": "3d56ceb7",
+  "url": "https://github.com/excalidraw/excalidraw/commit/3d56ceb7",
+  "title": "fix: Handle `ColorPicker` parentSelector being undefined (#5152)",
+  "what_went_wrong": "Keyboard navigation in the colour picker used `!` on querySelector results. When the expected element was missing, reading .children crashed.",
+  "absence_kind": "Built-in DOM lookup hidden by non-null assertions (!)"
+}
