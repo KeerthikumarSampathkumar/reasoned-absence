@@ -1,6 +1,6 @@
 {
   "name": "reasoned-absence",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Absent values that carry a reason and an origin, with exhaustive handling and boundary policies for TypeScript.",
   "type": "module",
   "main": "./dist/index.js",
@@ -37,7 +37,7 @@
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
-    "url": "https://github.com/KeerthikumarSampathkumar/reasoned-absence.git",
+    "url": "https://github.com/REPLACE-WITH-YOUR-USERNAME/reasoned-absence.git",
     "directory": "typescript"
   },
   "engines": {
