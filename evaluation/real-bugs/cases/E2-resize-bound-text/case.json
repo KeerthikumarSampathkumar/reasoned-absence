@@ -1,0 +1,7 @@
+{
+  "id": "E2", "project": "excalidraw", "commit": "539505af",
+  "url": "https://github.com/excalidraw/excalidraw/commit/539505af",
+  "title": "fix: resize sometimes throwing on missing null-checks (#6013)",
+  "what_went_wrong": "Rotating and resizing assumed the scene and the bound text or container element always exist, using `!` and `as` to silence TypeScript. When they did not, resizing threw.",
+  "absence_kind": "Own lookup result hidden by non-null assertions (!) and a cast"
+}
