@@ -21,7 +21,8 @@ Instead of `NullPointerException at handle:1: 'c' is null`, you get
 `App.db was never set during Startup [absent(Pending) from new App at main:0]`.
 
 > **Status: research prototype.** This repository contains a model-language prototype and its
-> test results, not a library for production use. A TypeScript implementation is planned.
+> test results, plus a first TypeScript library in [`typescript/`](typescript/README.md). Neither is
+> ready for production use yet.
 
 ## Read first
 
@@ -35,6 +36,8 @@ Instead of `NullPointerException at handle:1: 'c' is null`, you get
 | 19 example programs × 72 scenarios | All verdicts as expected; 0 unhandled absences in accepted programs |
 | 50,000 randomly generated programs | 0 unhandled absences in 81,312 runs of accepted programs |
 | Security tests | 23 of 23 pass |
+| TypeScript: 15,000 generated programs | 0 misbehaviours in 15,984 runs of accepted programs |
+| TypeScript: 19 example programs | Same accept/reject verdicts as the prototype (P06, P11: see results) |
 
 ## Repository layout
 
@@ -49,6 +52,7 @@ Instead of `NullPointerException at handle:1: 'c' is null`, you get
 | `tests/` | Corpus run, randomised soundness test, security tests |
 | `results/` | JSON output of the last run |
 | `docs/CONCEPT_NOTE.md` | Concept note |
+| `typescript/` | TypeScript library, its tests and randomised soundness test ([README](typescript/README.md)) |
 
 ## Running the tests
 

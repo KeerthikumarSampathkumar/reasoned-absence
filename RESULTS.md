@@ -99,7 +99,38 @@ limits, as WebAssembly validators do.
 - Security tests cover the mechanism. They do not and cannot show the system is immune to
   all attacks, and null safety does not detect malware.
 
-## 6. Steps toward a paper
+## 6. TypeScript library (version 0.1, 10 December 2026)
+
+A first TypeScript implementation is in `typescript/`. It uses TypeScript's own type checker
+for most checks: absent values are a nominal `Absent<Reason>` type, `match` requires a handler
+for every reason, and `withPolicy` refuses `use(x)` when the policy does not cover a reason of
+`x`, naming the missing reason. Propagated reasons are added to the return type automatically.
+
+| Test | Result |
+| --- | --- |
+| Example programs that must be rejected (9 ported, plus 1 extra) | All fail to compile at the marked line (`@ts-expect-error` check) |
+| Example programs that must be accepted (10 ported, plus 1 extra) | Compile cleanly; 0 crashes in 72 scenarios each |
+| Unit and security tests | 39 of 39 pass |
+| 15,000 generated programs, judged by the TypeScript compiler | 1,332 accepted; 0 misbehaviours in 15,984 runs |
+| Rejected generated programs that really misbehave when run | 7,803 of 13,668 (57%) |
+| Planted-bug check (coverage and exhaustiveness disabled) | 1,204 misbehaving runs found among 490 wrongly accepted programs |
+| TypeScript versions | 5.0, 5.4, 5.9 and 7.0 |
+| Install from the packaged file into a fresh project | Works |
+
+Differences from the Python prototype:
+
+- **P06 (reading a value before its phase) is caught at run time, not compile time.** TypeScript
+  cannot track lifecycle phases, so the `lifecycle` helper checks phases when they change and
+  when a pending field is read.
+- **P11 (unchecked library) is caught only when the library is imported through
+  `wrapUnchecked`.** A direct call to a library whose type definitions wrongly promise a value
+  is accepted, because TypeScript trusts the definitions. A lint rule to enforce the adapter is
+  the main missing piece.
+- **`match` rejects handlers for reasons a value can never have** (2,309 such errors in the
+  generated programs), which flags stale code but is stricter than the prototype.
+- **Values typed `any` bypass all checks**, as with every TypeScript type-level technique.
+
+## 7. Steps toward a paper
 
 1. Formalise the core calculus and prove soundness in Coq or Lean.
 2. Build a real implementation: a TypeScript checker (fastest) or a Kotlin/Java compiler
