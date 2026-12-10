@@ -1,0 +1,50 @@
+{
+  "name": "reasoned-absence",
+  "version": "0.1.0",
+  "description": "Absent values that carry a reason and an origin, with exhaustive handling and boundary policies for TypeScript.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck:tests": "tsc -p tsconfig.test.json --noEmit",
+    "test": "npm run build && tsc -p tsconfig.test.json && node --test build/test/*.test.js",
+    "fuzz": "python3 fuzz/generate.py 3000 11 && (tsc -p fuzz/tsconfig.json --pretty false > fuzz/tsc-output.txt || true) && node fuzz/run.mjs fuzz/tsc-output.txt",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "null safety",
+    "null",
+    "undefined",
+    "optional",
+    "absence",
+    "type safety",
+    "typescript"
+  ],
+  "author": "Keerthikumar Sampathkumar (https://orcid.org/0009-0005-5615-015X)",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/REPLACE-WITH-YOUR-USERNAME/reasoned-absence.git",
+    "directory": "typescript"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.4.0"
+  }
+}
