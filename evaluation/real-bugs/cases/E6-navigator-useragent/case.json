@@ -1,0 +1,8 @@
+{
+  "id": "E6", "project": "excalidraw", "commit": "90ec2739",
+  "url": "https://github.com/excalidraw/excalidraw/commit/90ec2739",
+  "title": "fix: calling toLowerCase on potentially undefined `navigator.*` values (#9901)",
+  "what_went_wrong": "navigator.userAgent and navigator.platform are typed as always-present strings, but are undefined in some environments. Calling .toLowerCase() on them crashed when the module loaded.",
+  "absence_kind": "Platform global typed as always present (outside data)",
+  "ra_rule3_only": true
+}
