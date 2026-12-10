@@ -117,3 +117,36 @@ but a check whose value is not used afterwards would change behaviour silently.
   outside data through the adapter, which is not enforced in those cases.
 - **Selection:** bugs were found by searching commit messages for crash and null keywords,
   which favours bugs that were clearly described.
+
+## Re-run with version 0.4 (same day)
+
+Version 0.4 added the improvements listed above: `no-absent-cast`, `no-absent-in-string`,
+`no-presence-check-on-absent` (all type-aware, in the `recommendedTypeChecked` config) and a
+`globals` option for `no-unchecked-import`. The 13 cases were re-run with 0.4.0 and the
+`navigator` global listed ([eslint.config.v04.mjs](eslint.config.v04.mjs),
+[results-0.4.json](results-0.4.json)).
+
+**This re-run is not independent evidence.** The new rules were designed from these same bugs,
+so it only confirms that the fixes do what they were meant to do. A new set of bugs is needed
+to measure version 0.4 fairly.
+
+| Id | Version 0.3 | Version 0.4 | Change |
+| --- | --- | --- | --- |
+| E1 | missed | **caught** | `no-absent-cast` reports the cast that hid the lookup result |
+| M1 | missed | **caught** | `no-absent-in-string` reports `domId + "-background"` |
+| E6 | caught (adapter) | **caught (enforced)** | `navigator` listed in `globals`: an unwrapped read is now reported |
+| Others | unchanged | unchanged | |
+
+| Tool | Version 0.3 | Version 0.4 |
+| --- | --- | --- |
+| Reasoned Absence alone | 4 (2 enforced, 2 adapter) | 6 (5 enforced, 1 adapter) |
+| Reasoned Absence + TS strictest | 6 + 1 partial | 8 + 1 partial |
+| All tools together | 10 | 11 |
+
+Still missed by every tool: H2 (a wrong type in the project's own code) and H4 (a missing
+field inside incoming data).
+
+**New false alarm:** `no-presence-check-on-absent` flagged one `||` in E2,
+`scene.getElement(id) || absent("NotFound", "no container")`. The rule is right that `||` never
+replaces an `Absent`, but here that is harmless, because the value passed through is itself a
+"not found" absence. Total false alarms in version 0.4: 1.
