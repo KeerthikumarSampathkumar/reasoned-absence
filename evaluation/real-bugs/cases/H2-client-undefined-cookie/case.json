@@ -1,0 +1,7 @@
+{
+  "id": "H2", "project": "hono", "commit": "d6c0b0de",
+  "url": "https://github.com/honojs/hono/commit/d6c0b0de",
+  "title": "fix(client): skip undefined header and cookie values (#5244)",
+  "what_went_wrong": "The client's own type said every cookie and header value is a string, but callers could pass undefined (for example from optional fields). serialize() and new Headers() then sent the literal text \"undefined\".",
+  "absence_kind": "Wrong type in the project's own code (value typed as always present)"
+}
