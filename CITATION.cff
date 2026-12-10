@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use or discuss this work, please cite it as below."
+title: "Reasoned Absence: null values that carry a reason and an origin"
+type: software
+authors:
+  - given-names: Keerthikumar
+    family-names: Sampathkumar
+    affiliation: "Independent Researcher, Chengalpattu, India"
+    email: derer07@gmail.com
+version: 0.1.0
+date-released: 2026-12-09
+license: Apache-2.0
+keywords:
+  - null safety
+  - null pointer exceptions
+  - type systems
+  - programming languages
+  - static analysis

@@ -1,0 +1,122 @@
+# Reasoned Absence: validation results
+
+Date: 9 December 2026. Prototype, test programs and raw results are in this folder.
+Re-run everything with `python3 tests/run_corpus.py`, `python3 tests/fuzz_soundness.py 50000`,
+`python3 tests/fuzz_soundness.py --weakened` and `python3 tests/security_tests.py`.
+
+## 1. Which concept to take forward
+
+| Criterion | Verified Presence (load-time verifier) | Reasoned Absence (reasons + boundary policies) |
+|---|---|---|
+| Novelty | Low. WebAssembly already validates non-nullable references at load time; load-time `@NonNull` bytecode verification, tamper-proof verification certificates and non-null inference for legacy bytecode all exist | Medium. Kinds of null (Codd's A/I-marks), origin tracking (Bond et al. 2007) and scoped effect handlers exist separately; the combination does not appear to |
+| Keeps null's purposes | Partly (absence is just "null or not") | Yes: each purpose is a named reason |
+| Addresses the largest remaining cause of NPEs | No | Yes: boundary adapter for unchecked code (NullAway: 64% of remaining NPEs came from unchecked third-party libraries) |
+| Adoption path | Needs runtime vendors | Library + checker per language, then standards |
+| Security model | Strong (untrusted producer, trusted small checker) | Borrowed from Verified Presence |
+
+**Decision:** take Reasoned Absence forward, using Verified Presence's "never trust the
+certificate, always re-check" design as its security model. The claimed contribution is
+narrowed to: (a) a standard set of absence reasons, (b) per-reason exhaustive handling,
+(c) handlers declared once at a boundary, (d) origin carried with every absence,
+(e) a boundary adapter that turns plain nulls from unchecked code into explained absences,
+and (f) data-only policies that cannot carry code.
+
+## 2. Example programs (19 programs x 72 scenarios)
+
+All 19 verdicts matched expectations. Every job null is used for is covered: not found,
+not yet set, not applicable, end of structure, unavailable, withheld, released, failure,
+and legacy interop.
+
+| Result | Value |
+|---|---|
+| Programs accepted / rejected | 10 / 9 |
+| Runs of accepted programs with an unhandled absence | **0** |
+| Runs of accepted programs that crash under ordinary null semantics | 228 (these became defaults, explained stops or propagated absences) |
+| Rejected programs that really crash under ordinary null semantics | 7 of 9 |
+| Rejected programs that do not crash | 2: P15 (a logic bug: missing users were reported as "service busy" in 12 of 12 such runs) and P17 (a false alarm, see limitations) |
+
+Error messages, ordinary vs Reasoned Absence (P07, configuration never set during startup):
+
+- Ordinary: `NullPointerException at handle:1: 'c' is null`
+- Reasoned: `stopped at phase boundary before handle (Running): App.db was never set during Startup [absent(Pending) from new App at main:0]`
+
+Annotation burden (P18a vs P18b, same profile page): checks at every use took 17 statements
+and 3 inline checks; one boundary policy took 9 statements, 0 inline checks and 3 policy rules.
+
+## 3. Randomised soundness test (50,000 generated programs)
+
+| Result | Value |
+|---|---|
+| Programs accepted | 6,776 |
+| Runs of accepted programs | 81,312 |
+| Unhandled absences or interpreter errors in those runs | **0** |
+| Ordinary-null crashes avoided in accepted programs | 14,179 runs |
+| Rejected programs that crash under ordinary null semantics | 36,120 of 43,224 (84%) |
+| Average verification time | 0.033 ms per program |
+
+Sanity check of the test itself: with a bug deliberately planted in the verifier (field
+reads unchecked), the same test found violations in 570 of 1,019 wrongly accepted programs.
+So a zero result is meaningful, not a sign the test cannot detect problems.
+
+Of the 7,104 rejected programs that never crashed: 2,544 had a non-exhaustive match,
+1,561 returned an absence from a non-null return type, 687 propagated an undeclared reason,
+370 used a default where it could not apply, and 5,045 had an unchecked use that no
+scenario reached (some are untested paths, some are likely false alarms; this test cannot
+tell them apart). Categories overlap.
+
+## 4. Security tests: 23 of 23 pass
+
+- Policy files: commands, module loading, objects as values, hidden extra keys, unknown
+  reasons, oversized text and excessive rules are all rejected; a program carrying a
+  malicious policy is rejected by the verifier.
+- Certificates: code modified after certification, a forged certificate with a correct hash,
+  and a certificate lying about a function's behaviour are all rejected, because the loader
+  always re-runs the verifier.
+- Signed releases (Ed25519, 2-of-3 maintainers): one stolen key, a backdoored release,
+  attacker keys, a repeated signature, rollback to an older version and replay across
+  versions are all rejected.
+- Hostile input: 3,000 malformed programs never crash the verifier; verification time grows
+  linearly (exponent 1.00 from 4,000 to 16,000 checks); an oversized hostile program is
+  refused by size limits in 0.019 s.
+
+**Two real flaws were found and fixed during testing:** (1) malformed statements crashed the
+verifier (a denial-of-service risk); it now rejects them. (2) A program with thousands of
+distinct variables and a branch after each one made verification quadratic and ran for over
+10 minutes; the verifier now copies state only at branches and enforces implementation
+limits, as WebAssembly validators do.
+
+## 5. Limitations
+
+- This is a model language, not Java, Python or C#. The results show the design is
+  internally consistent and sound on generated programs; they do not show it works on real
+  codebases.
+- The fuzz test is evidence, not proof. A paper needs a formal soundness proof.
+- The analysis tracks each variable separately, so a check on a copy does not cover the
+  original (P17). Real checkers handle simple aliasing.
+- `Pending` uses a hybrid: the verifier checks phases statically, but whether startup
+  actually set a field is checked at the phase boundary at run time.
+- Default values are strings only in this prototype.
+- Security tests cover the mechanism. They do not and cannot show the system is immune to
+  all attacks, and null safety does not detect malware.
+
+## 6. Steps toward a paper
+
+1. Formalise the core calculus and prove soundness in Coq or Lean.
+2. Build a real implementation: a TypeScript checker (fastest) or a Kotlin/Java compiler
+   plugin interoperating with JSpecify annotations.
+3. Evaluate on real code: replay known NPE bugs (for example from Defects4J) and compare
+   with NullAway on annotation burden, false alarms and build overhead.
+4. Venues: OOPSLA, ECOOP or PLDI for the language design; ICSE or FSE for the empirical
+   study. Standards contacts: the JSpecify group (Java nullness annotations), the
+   WebAssembly Community Group, and the OpenSSF for the security model.
+
+## Key prior work
+
+- WebAssembly typed function references: non-nullable `ref`, `ref.as_non_null`, `br_on_null`, local initialisation tracking during validation.
+- OpenJDK JEP draft 8303099: Null-Restricted and Nullable Types (Preview).
+- Necula and Lee, Proof-Carrying Code; Rose, Lightweight Bytecode Verification (IBM Research); Leroy, Java bytecode verification survey.
+- Hubert, A Non-Null Annotation Inferencer for Java Bytecode (2008); ANU thesis on bytecode verification of @NonNull types.
+- Bond et al., Tracking Bad Apples: Reporting the Origin of Null and Undefined Value Errors, OOPSLA 2007.
+- Codd, The Relational Model for Database Management, Version 2 (1990): A-marks and I-marks.
+- Leijen, Koka and algebraic effect handlers; Xie et al., First-Class Names for Effect Handlers (OOPSLA 2022).
+- Banerjee, Clapp and Sridharan, NullAway: Practical Type-Based Null Safety for Java (FSE 2019).
