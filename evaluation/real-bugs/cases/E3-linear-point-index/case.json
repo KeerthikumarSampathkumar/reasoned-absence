@@ -1,0 +1,8 @@
+{
+  "id": "E3", "project": "excalidraw", "commit": "f1ae37c8",
+  "url": "https://github.com/excalidraw/excalidraw/commit/f1ae37c8",
+  "issue": "https://github.com/excalidraw/excalidraw/issues/5602",
+  "title": "fix: Crash when adding a new point in the line editor #5602 (#5606)",
+  "what_went_wrong": "element.points[index] was read with an index that could be past the end of the array, then point[0] crashed.",
+  "absence_kind": "Array index past the end (built-in lookup)"
+}
