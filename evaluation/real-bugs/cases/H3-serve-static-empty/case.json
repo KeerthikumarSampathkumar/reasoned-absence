@@ -1,0 +1,7 @@
+{
+  "id": "H3", "project": "hono", "commit": "03a9416a",
+  "url": "https://github.com/honojs/hono/commit/03a9416a",
+  "title": "fix(serve-static): treat empty string content as found (#5062)",
+  "what_went_wrong": "getContent() returns null for a missing file. The check `if (content)` also treated an empty file (\"\") as missing, so empty files were answered as not found.",
+  "absence_kind": "Empty value confused with absent (truthiness check)"
+}
