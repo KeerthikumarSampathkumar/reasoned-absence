@@ -7,19 +7,27 @@ import { type AnyNode, findVariable, importedNames, rootIdentifier } from "./uti
  * the boundary adapter: `fromNullable(lib.call(), "lib.call")`, or import the
  * function through `wrapUnchecked(lib.call, "lib.call")`.
  *
- * Options: { modules: ["legacy-lib", "@old/*"] }   ("/*" matches a prefix)
+ * Platform globals whose values can be missing in some environments (for
+ * example `navigator` outside browsers) can be listed too: every read of
+ * `navigator.x` must then be wrapped in `fromNullable`.
+ *
+ * Options: { modules: ["legacy-lib", "@old/*"], globals: ["navigator"] }
+ *          ("/*" matches a module prefix)
  */
 const rule: Rule.RuleModule = {
   meta: {
     type: "problem",
     docs: {
-      description: "Require calls into unchecked modules to go through fromNullable or wrapUnchecked",
+      description: "Require calls into unchecked modules, and reads of unchecked globals, to go through the adapter",
       url: "https://github.com/KeerthikumarSampathkumar/reasoned-absence/tree/main/typescript#lint-rules",
     },
     schema: [
       {
         type: "object",
-        properties: { modules: { type: "array", items: { type: "string" }, uniqueItems: true } },
+        properties: {
+          modules: { type: "array", items: { type: "string" }, uniqueItems: true },
+          globals: { type: "array", items: { type: "string" }, uniqueItems: true },
+        },
         additionalProperties: false,
       },
     ],
@@ -27,13 +35,17 @@ const rule: Rule.RuleModule = {
       unchecked:
         "'{{name}}' comes from the unchecked module '{{module}}' and may return null or undefined. " +
         "Wrap the call: fromNullable({{name}}(...), \"{{name}}\"), or import it through wrapUnchecked.",
+      uncheckedGlobal:
+        "'{{name}}' reads the unchecked global '{{global}}', which may be missing in some environments. " +
+        "Wrap it: fromNullable({{name}}, \"{{name}}\").",
     },
   },
 
   create(context) {
-    const options = (context.options[0] ?? {}) as { modules?: string[] };
+    const options = (context.options[0] ?? {}) as { modules?: string[]; globals?: string[] };
     const patterns = options.modules ?? [];
-    if (patterns.length === 0) return {};
+    const globals = new Set(options.globals ?? []);
+    if (patterns.length === 0 && globals.size === 0) return {};
 
     const listed = (source: string): boolean =>
       patterns.some((p) => (p.endsWith("/*") ? source.startsWith(p.slice(0, -1)) : source === p));
@@ -54,7 +66,14 @@ const rule: Rule.RuleModule = {
       return ok ? module : null;
     };
 
-    /** True if the call is the first argument of fromNullable(...). */
+    /** True if the name refers to the global, not a local variable of the same name. */
+    const isGlobalRef = (id: AnyNode): boolean => {
+      if (id.type !== "Identifier" || !globals.has(id.name)) return false;
+      const variable = findVariable(sourceCode.getScope(id), id.name);
+      return !variable || variable.defs.length === 0;
+    };
+
+    /** True if the expression is the first argument of fromNullable(...). */
     const isAdapted = (call: AnyNode): boolean => {
       let child = call;
       let parent = call.parent;
@@ -87,6 +106,14 @@ const rule: Rule.RuleModule = {
 
       VariableDeclarator(node: AnyNode) {
         const init = node.init;
+        if (init && node.id.type === "ObjectPattern" && isGlobalRef(init)) {
+          context.report({
+            node: node.id,
+            messageId: "uncheckedGlobal",
+            data: { name: sourceCode.getText(node.id), global: init.name },
+          });
+          return;
+        }
         if (
           !init ||
           init.type !== "CallExpression" ||
@@ -106,6 +133,17 @@ const rule: Rule.RuleModule = {
             if (p.type === "Property" && p.value.type === "Identifier") tracked.set(p.value.name, source);
           }
         }
+      },
+
+      MemberExpression(node: AnyNode) {
+        if (!isGlobalRef(node.object)) return;
+        if (node.parent?.type === "UnaryExpression" && node.parent.operator === "typeof") return;
+        if (isAdapted(node)) return;
+        context.report({
+          node,
+          messageId: "uncheckedGlobal",
+          data: { name: sourceCode.getText(node), global: node.object.name },
+        });
       },
 
       CallExpression(node: AnyNode) {
