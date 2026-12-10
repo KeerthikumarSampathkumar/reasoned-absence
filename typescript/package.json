@@ -1,6 +1,6 @@
 {
   "name": "reasoned-absence",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Absent values that carry a reason and an origin, with exhaustive handling, boundary policies and lint rules for TypeScript.",
   "type": "module",
   "main": "./dist/index.js",
@@ -18,7 +18,8 @@
   "files": [
     "dist",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "CHANGELOG.md"
   ],
   "sideEffects": false,
   "scripts": {
@@ -52,8 +53,10 @@
   "devDependencies": {
     "@types/node": "^22.0.0",
     "@typescript-eslint/parser": "^8.75.0",
+    "@typescript-eslint/rule-tester": "^8.75.0",
     "eslint": "^10.16.0",
-    "typescript": "^5.4.0"
+    "typescript": "^5.4.0",
+    "typescript-eslint": "^8.75.0"
   },
   "peerDependencies": {
     "eslint": ">=9"

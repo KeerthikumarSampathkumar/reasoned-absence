@@ -153,44 +153,77 @@ Unrecognised reasons from other services are decoded as `Unknown`, never trusted
 
 ## Lint rules
 
-Two problems are outside what TypeScript's type checker can see, so the package includes
-ESLint rules for them (ESLint 9 or later, flat config):
+Some problems are outside what TypeScript's type checker reports, so the package includes ESLint
+rules for them (ESLint 9 or later, flat config). The full set needs type information:
 
 ```js
 // eslint.config.js
-import tsParser from "@typescript-eslint/parser";
+import tseslint from "typescript-eslint";
 import reasonedAbsence from "reasoned-absence/eslint";
 
 export default [
-  { files: ["**/*.ts"], languageOptions: { parser: tsParser } },
-  reasonedAbsence.configs.recommended,
+  {
+    files: ["**/*.ts"],
+    languageOptions: {
+      parser: tseslint.parser,
+      parserOptions: { projectService: true, tsconfigRootDir: import.meta.dirname },
+    },
+  },
+  reasonedAbsence.configs.recommendedTypeChecked, // or .recommended without type information
   {
     rules: {
-      // list the libraries whose results you do not trust ("/*" matches a prefix)
-      "reasoned-absence/no-unchecked-import": ["error", { modules: ["legacy-lib", "@old/*"] }],
+      "reasoned-absence/no-unchecked-import": [
+        "error",
+        {
+          modules: ["legacy-lib", "@old/*"], // libraries whose results you do not trust ("/*" = prefix)
+          globals: ["navigator"], // platform globals that can be missing in some environments
+        },
+      ],
     },
   },
 ];
 ```
 
-| Rule | What it reports |
-| --- | --- |
-| `no-unchecked-import` | A call into a listed module that is not wrapped in `fromNullable(...)` or imported through `wrapUnchecked(...)`. Closes the gap where a library's type definitions wrongly promise a value. |
-| `no-catch-all-in-policy` | A `catch` block inside a `withPolicy` body that never rethrows, which could swallow a policy's propagate signal. |
+| Rule | Type info | What it reports |
+| --- | --- | --- |
+| `no-unchecked-import` | no | A call into a listed module, or a read of a listed global, that is not wrapped in `fromNullable(...)` or imported through `wrapUnchecked(...)`. |
+| `no-catch-all-in-policy` | no | A `catch` block inside a `withPolicy` body that never rethrows, which could swallow a policy's propagate signal. |
+| `no-absent-cast` | yes | A cast (`x as T`) that removes a possible `Absent` from the type, as `as` used to hide `null`. |
+| `no-absent-in-string` | yes | A possibly absent value in `+` with a string or in a template literal, where it would silently become text. |
+| `no-presence-check-on-absent` | yes | `if (!x)`, `if (x)`, `x?.y`, `x ?? y`, `x || y` and `x == null` on a value that may be `Absent`. An `Absent` is an object, so these checks never detect it. |
 
 ```
-5:23  error  'lookup' comes from the unchecked module 'legacy-lib' and may return null or undefined.
-             Wrap the call: fromNullable(lookup(...), "lookup"), or import it through wrapUnchecked
+ 7:37  error  This cast hides that the value may be absent (El | Absent<"NotFound">) ...   no-absent-cast
+ 9:65  error  This value may be absent, and an Absent is always truthy, so this check never
+              detects it. Use isPresent(x) or isAbsent(x)                                  no-presence-check-on-absent
+10:19  error  'navigator.userAgent' reads the unchecked global 'navigator' ...             no-unchecked-import
 ```
+
+## Recommended companions
+
+- **TypeScript's `noUncheckedIndexedAccess`.** Reasoned Absence does not change array indexing
+  or record lookups; this compiler option makes `items[i]` include `undefined`. In the project's
+  evaluation on real bugs, it caught the two index bugs Reasoned Absence did not.
+- **Schema validation for incoming data** (for example Zod or Valibot). The adapter checks a value,
+  not the fields inside it, so a request or event with a missing nested field needs validation
+  where it enters the program.
+- **typescript-eslint's `strictTypeChecked` preset**, which covers related issues such as unsafe
+  `any` values.
 
 ## Limits
 
 - **`any` switches the checks off.** Values typed `any` are not checked. Enable the
   `@typescript-eslint/no-unsafe-*` rules, and wrap untyped libraries with `wrapUnchecked`.
-- **Unchecked libraries must be listed.** `no-unchecked-import` only knows about the modules you
-  list. Without the lint rule, TypeScript trusts a library's type definitions.
-- **The lint rules read syntax, not types.** They follow imports and `require` calls in each file;
-  a function from an unchecked module passed around through other files is not traced.
+- **Unchecked libraries and globals must be listed.** `no-unchecked-import` only knows about the
+  modules and globals you list. Without it, TypeScript trusts a library's type definitions.
+- **`no-unchecked-import` reads syntax, not types.** It follows imports, `require` calls and
+  listed globals in each file; a function from an unchecked module passed between files is not
+  traced. Values from other outside sources (for example a platform object handed to you as a
+  parameter) still need `fromNullable` by convention.
+- **The type-aware rules need `projectService`** (or `project`) in the parser options; without
+  it they stop with a message explaining the setting.
+- **A wrong type cannot be caught.** If your own type says a value is always present when it is
+  not, no type-based tool, including this one, can see it.
 - **Narrowing a copy does not narrow the original** (`const v = u; if (isPresent(v)) u.name` is
   refused). This is TypeScript's behaviour.
 - **`match` refuses handlers for reasons a value can never have**, flagging stale code.
@@ -202,7 +235,7 @@ export default [
 
 ```
 npm install
-npm test                     # 63 tests: examples, security, runtime scenarios, lint rules
+npm test                     # 95 tests: examples, security, runtime scenarios, lint rules
 npm run typecheck:tests      # the rejected examples must fail to compile where marked
 npm run fuzz                 # randomised soundness test (about a minute)
 ```
