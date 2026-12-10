@@ -1,0 +1,32 @@
+{
+  "description": "15,000 generated programs (seeds 11-15, 3,000 each), type-checked by TypeScript 5.9; accepted programs run in 12 scenarios each",
+  "seeds": [
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "programs": 15000,
+  "accepted": 1332,
+  "rejected": 13668,
+  "accepted_runs": 15984,
+  "accepted_misbehaved": 0,
+  "accepted_stops": 594,
+  "rejected_that_misbehave": 7803,
+  "rejected_never_misbehaved": 5865,
+  "stray_errors_outside_programs": 0,
+  "error_codes": {
+    "TS2345": 5830,
+    "TS2339": 20513,
+    "TS2322": 4925,
+    "TS2353": 2309,
+    "TS18046": 1138
+  },
+  "planted_bug_check": {
+    "bugs": "policy coverage check and match exhaustiveness both disabled",
+    "accepted": 490,
+    "accepted_runs": 5880,
+    "accepted_misbehaved": 1204
+  }
+}

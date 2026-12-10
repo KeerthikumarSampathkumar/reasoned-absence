@@ -1,0 +1,12 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "rootDir": "..",
+    "outDir": "../build",
+    "declaration": false,
+    "sourceMap": false,
+    "noEmitOnError": false,
+    "types": ["node"]
+  },
+  "include": ["../src", "../test/world.ts", "generated.ts"]
+}
