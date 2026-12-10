@@ -37,7 +37,7 @@ Instead of `NullPointerException at handle:1: 'c' is null`, you get
 | 50,000 randomly generated programs | 0 unhandled absences in 81,312 runs of accepted programs |
 | Security tests | 23 of 23 pass |
 | TypeScript: 15,000 generated programs | 0 misbehaviours in 15,984 runs of accepted programs |
-| TypeScript: 19 example programs | Same accept/reject verdicts as the prototype (P06, P11: see results) |
+| TypeScript: 19 example programs | Same accept/reject verdicts as the prototype (P06 at run time, P11 by lint rule: see results) |
 
 ## Repository layout
 
