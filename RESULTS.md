@@ -148,7 +148,12 @@ method, cases and per-case reasons: [evaluation/real-bugs](evaluation/real-bugs/
 | All of the above together | 10 |
 
 Missed by everything: a cast that removes an absence (E1), a wrong type in the project's own
-code (H2), and a missing nested field in incoming data (H4). No false alarms; 6 places where an
+code (H2), and a missing nested field in incoming data (H4).
+
+**Version 0.4** added type-aware lint rules for casts, strings and null-style checks, and a
+`globals` option. Re-running the same 13 bugs, Reasoned Absence alone catches 6 (5 enforced)
+and all tools together 11, with one new false alarm. Because the rules were designed from
+these bugs, this re-run only confirms the fixes; a new set of bugs is needed to measure 0.4. No false alarms; 6 places where an
 existing `if (!x)` or `x?.` check stopped detecting absence and had to be rewritten, all
 reported by TypeScript. Main limitation: one person chose, converted and reviewed the bugs, so
 an independent conversion is needed before publication.
