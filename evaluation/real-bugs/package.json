@@ -1,0 +1,21 @@
+{
+  "name": "harness",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "private": "true",
+  "dependencies": {
+    "@types/node": "22.20.8",
+    "eslint": "10.16.0",
+    "reasoned-absence": "0.3.0",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.75.0"
+  }
+}

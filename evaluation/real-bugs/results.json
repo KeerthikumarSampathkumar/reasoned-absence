@@ -1,0 +1,497 @@
+[
+  {
+    "id": "E1",
+    "name": "E1-wysiwyg-updated-element",
+    "project": "excalidraw",
+    "commit": "e940aeb1",
+    "title": "fix: updateWysiwygStyle updatedElement is undefined TypeError (#4980)",
+    "absence_kind": "Own lookup result hidden by a type cast (as)",
+    "before_compiles_under_strict": true,
+    "ts_strict": false,
+    "ts_strictest": [],
+    "ts_eslint_strict": [],
+    "ra_strict_at_bug": [],
+    "ra_strictest_at_bug": [],
+    "ra_other_sites": [],
+    "before_other_eslint": 0,
+    "ra_migration_sites": 2,
+    "ra_rule3_only": false,
+    "lines_changed": 17
+  },
+  {
+    "id": "E2",
+    "name": "E2-resize-bound-text",
+    "project": "excalidraw",
+    "commit": "539505af",
+    "title": "fix: resize sometimes throwing on missing null-checks (#6013)",
+    "absence_kind": "Own lookup result hidden by non-null assertions (!) and a cast",
+    "before_compiles_under_strict": true,
+    "ts_strict": false,
+    "ts_strictest": [],
+    "ts_eslint_strict": [
+      {
+        "file": "cases/E2-resize-bound-text/before.ts",
+        "line": 43,
+        "code": "@typescript-eslint/no-non-null-assertion",
+        "message": "Forbidden non-null assertion."
+      },
+      {
+        "file": "cases/E2-resize-bound-text/before.ts",
+        "line": 55,
+        "code": "@typescript-eslint/no-non-null-assertion",
+        "message": "Forbidden non-null assertion."
+      }
+    ],
+    "ra_strict_at_bug": [
+      {
+        "file": "cases/E2-resize-bound-text/ra.ts",
+        "line": 46,
+        "code": "TS2339",
+        "message": "Property 'getElement' does not exist on type 'Absent<\"NotFound\"> | Scene'."
+      },
+      {
+        "file": "cases/E2-resize-bound-text/ra.ts",
+        "line": 59,
+        "code": "TS2345",
+        "message": "Argument of type 'Absent<\"NotFound\"> | ExcalidrawElement' is not assignable to parameter of type 'ExcalidrawElement'."
+      }
+    ],
+    "ra_strictest_at_bug": [
+      {
+        "file": "cases/E2-resize-bound-text/ra.ts",
+        "line": 46,
+        "code": "TS2339",
+        "message": "Property 'getElement' does not exist on type 'Absent<\"NotFound\"> | Scene'."
+      },
+      {
+        "file": "cases/E2-resize-bound-text/ra.ts",
+        "line": 59,
+        "code": "TS2345",
+        "message": "Argument of type 'Absent<\"NotFound\"> | ExcalidrawElement' is not assignable to parameter of type 'ExcalidrawElement'."
+      }
+    ],
+    "ra_other_sites": [],
+    "before_other_eslint": 0,
+    "ra_migration_sites": 2,
+    "ra_rule3_only": false,
+    "lines_changed": 21
+  },
+  {
+    "id": "E3",
+    "name": "E3-linear-point-index",
+    "project": "excalidraw",
+    "commit": "f1ae37c8",
+    "title": "fix: Crash when adding a new point in the line editor #5602 (#5606)",
+    "absence_kind": "Array index past the end (built-in lookup)",
+    "before_compiles_under_strict": true,
+    "ts_strict": false,
+    "ts_strictest": [
+      {
+        "file": "cases/E3-linear-point-index/before.ts",
+        "line": 26,
+        "code": "TS18048",
+        "message": "'point' is possibly 'undefined'."
+      },
+      {
+        "file": "cases/E3-linear-point-index/before.ts",
+        "line": 26,
+        "code": "TS18048",
+        "message": "'point' is possibly 'undefined'."
+      }
+    ],
+    "ts_eslint_strict": [],
+    "ra_strict_at_bug": [],
+    "ra_strictest_at_bug": [
+      {
+        "file": "cases/E3-linear-point-index/ra.ts",
+        "line": 27,
+        "code": "TS18048",
+        "message": "'point' is possibly 'undefined'."
+      },
+      {
+        "file": "cases/E3-linear-point-index/ra.ts",
+        "line": 27,
+        "code": "TS18048",
+        "message": "'point' is possibly 'undefined'."
+      }
+    ],
+    "ra_other_sites": [],
+    "before_other_eslint": 0,
+    "ra_migration_sites": 0,
+    "ra_rule3_only": false,
+    "lines_changed": 3
+  },
+  {
+    "id": "E4",
+    "name": "E4-colorpicker-queryselector",
+    "project": "excalidraw",
+    "commit": "3d56ceb7",
+    "title": "fix: Handle `ColorPicker` parentSelector being undefined (#5152)",
+    "absence_kind": "Built-in DOM lookup hidden by non-null assertions (!)",
+    "before_compiles_under_strict": true,
+    "ts_strict": false,
+    "ts_strictest": [],
+    "ts_eslint_strict": [
+      {
+        "file": "cases/E4-colorpicker-queryselector/before.ts",
+        "line": 29,
+        "code": "@typescript-eslint/no-non-null-assertion",
+        "message": "Forbidden non-null assertion."
+      },
+      {
+        "file": "cases/E4-colorpicker-queryselector/before.ts",
+        "line": 29,
+        "code": "@typescript-eslint/no-unnecessary-type-assertion",
+        "message": "This assertion is unnecessary since it does not change the type of the expression."
+      }
+    ],
+    "ra_strict_at_bug": [],
+    "ra_strictest_at_bug": [],
+    "ra_other_sites": [],
+    "before_other_eslint": 21,
+    "ra_migration_sites": 0,
+    "ra_rule3_only": false,
+    "lines_changed": 3
+  },
+  {
+    "id": "E5",
+    "name": "E5-drop-no-file",
+    "project": "excalidraw",
+    "commit": "4d5f00ff",
+    "title": "fix: don't crash on drop highlighted text onto canvas (#4890)",
+    "absence_kind": "Empty list from a platform event (built-in index)",
+    "before_compiles_under_strict": true,
+    "ts_strict": false,
+    "ts_strictest": [
+      {
+        "file": "cases/E5-drop-no-file/before.ts",
+        "line": 11,
+        "code": "TS2345",
+        "message": "Argument of type 'File | undefined' is not assignable to parameter of type 'File'."
+      }
+    ],
+    "ts_eslint_strict": [
+      {
+        "file": "cases/E5-drop-no-file/before.ts",
+        "line": 7,
+        "code": "@typescript-eslint/no-unnecessary-condition",
+        "message": "Unnecessary optional chain on a non-nullish value."
+      }
+    ],
+    "ra_strict_at_bug": [],
+    "ra_strictest_at_bug": [
+      {
+        "file": "cases/E5-drop-no-file/ra.ts",
+        "line": 12,
+        "code": "TS2345",
+        "message": "Argument of type 'File | undefined' is not assignable to parameter of type 'File'."
+      }
+    ],
+    "ra_other_sites": [],
+    "before_other_eslint": 3,
+    "ra_migration_sites": 0,
+    "ra_rule3_only": false,
+    "lines_changed": 3
+  },
+  {
+    "id": "E6",
+    "name": "E6-navigator-useragent",
+    "project": "excalidraw",
+    "commit": "90ec2739",
+    "title": "fix: calling toLowerCase on potentially undefined `navigator.*` values (#9901)",
+    "absence_kind": "Platform global typed as always present (outside data)",
+    "before_compiles_under_strict": true,
+    "ts_strict": false,
+    "ts_strictest": [],
+    "ts_eslint_strict": [
+      {
+        "file": "cases/E6-navigator-useragent/before.ts",
+        "line": 9,
+        "code": "@typescript-eslint/no-deprecated",
+        "message": "`platform` is deprecated. [MDN Reference](https://developer.mozilla.org/docs/Web/API/Navigator/platform)"
+      }
+    ],
+    "ra_strict_at_bug": [
+      {
+        "file": "cases/E6-navigator-useragent/ra.ts",
+        "line": 14,
+        "code": "TS2339",
+        "message": "Property 'toLowerCase' does not exist on type 'string | Absent<\"Unknown\">'."
+      },
+      {
+        "file": "cases/E6-navigator-useragent/ra.ts",
+        "line": 15,
+        "code": "TS2339",
+        "message": "Property 'toLowerCase' does not exist on type 'string | Absent<\"Unknown\">'."
+      }
+    ],
+    "ra_strictest_at_bug": [
+      {
+        "file": "cases/E6-navigator-useragent/ra.ts",
+        "line": 14,
+        "code": "TS2339",
+        "message": "Property 'toLowerCase' does not exist on type 'string | Absent<\"Unknown\">'."
+      },
+      {
+        "file": "cases/E6-navigator-useragent/ra.ts",
+        "line": 15,
+        "code": "TS2339",
+        "message": "Property 'toLowerCase' does not exist on type 'string | Absent<\"Unknown\">'."
+      }
+    ],
+    "ra_other_sites": [
+      {
+        "file": "cases/E6-navigator-useragent/ra.ts",
+        "line": 9,
+        "code": "TS2345",
+        "message": "Argument of type 'string | Absent<\"Unknown\">' is not assignable to parameter of type 'string'."
+      },
+      {
+        "file": "cases/E6-navigator-useragent/ra.ts",
+        "line": 10,
+        "code": "TS2339",
+        "message": "Property 'includes' does not exist on type 'string | Absent<\"Unknown\">'."
+      }
+    ],
+    "before_other_eslint": 1,
+    "ra_migration_sites": 0,
+    "ra_rule3_only": true,
+    "lines_changed": 16
+  },
+  {
+    "id": "H1",
+    "name": "H1-bun-requestip",
+    "project": "hono",
+    "commit": "7d6d04ea",
+    "title": "fix(adapter/bun): fix TypeError: null is not an object",
+    "absence_kind": "Wrongly typed platform API (outside data)",
+    "before_compiles_under_strict": true,
+    "ts_strict": false,
+    "ts_strictest": [],
+    "ts_eslint_strict": [],
+    "ra_strict_at_bug": [
+      {
+        "file": "cases/H1-bun-requestip/ra.ts",
+        "line": 47,
+        "code": "TS2339",
+        "message": "Property 'address' does not exist on type 'Absent<\"Unknown\"> | { address: string; family: string; port: number; }'."
+      },
+      {
+        "file": "cases/H1-bun-requestip/ra.ts",
+        "line": 48,
+        "code": "TS2339",
+        "message": "Property 'family' does not exist on type 'Absent<\"Unknown\"> | { address: string; family: string; port: number; }'."
+      },
+      {
+        "file": "cases/H1-bun-requestip/ra.ts",
+        "line": 48,
+        "code": "TS2339",
+        "message": "Property 'family' does not exist on type 'Absent<\"Unknown\"> | { address: string; family: string; port: number; }'."
+      },
+      {
+        "file": "cases/H1-bun-requestip/ra.ts",
+        "line": 48,
+        "code": "TS2339",
+        "message": "Property 'family' does not exist on type 'Absent<\"Unknown\"> | { address: string; family: string; port: number; }'."
+      },
+      {
+        "file": "cases/H1-bun-requestip/ra.ts",
+        "line": 49,
+        "code": "TS2339",
+        "message": "Property 'port' does not exist on type 'Absent<\"Unknown\"> | { address: string; family: string; port: number; }'."
+      }
+    ],
+    "ra_strictest_at_bug": [
+      {
+        "file": "cases/H1-bun-requestip/ra.ts",
+        "line": 47,
+        "code": "TS2339",
+        "message": "Property 'address' does not exist on type 'Absent<\"Unknown\"> | { address: string; family: string; port: number; }'."
+      },
+      {
+        "file": "cases/H1-bun-requestip/ra.ts",
+        "line": 48,
+        "code": "TS2339",
+        "message": "Property 'family' does not exist on type 'Absent<\"Unknown\"> | { address: string; family: string; port: number; }'."
+      },
+      {
+        "file": "cases/H1-bun-requestip/ra.ts",
+        "line": 48,
+        "code": "TS2339",
+        "message": "Property 'family' does not exist on type 'Absent<\"Unknown\"> | { address: string; family: string; port: number; }'."
+      },
+      {
+        "file": "cases/H1-bun-requestip/ra.ts",
+        "line": 48,
+        "code": "TS2339",
+        "message": "Property 'family' does not exist on type 'Absent<\"Unknown\"> | { address: string; family: string; port: number; }'."
+      },
+      {
+        "file": "cases/H1-bun-requestip/ra.ts",
+        "line": 49,
+        "code": "TS2339",
+        "message": "Property 'port' does not exist on type 'Absent<\"Unknown\"> | { address: string; family: string; port: number; }'."
+      }
+    ],
+    "ra_other_sites": [],
+    "before_other_eslint": 2,
+    "ra_migration_sites": 1,
+    "ra_rule3_only": true,
+    "lines_changed": 16
+  },
+  {
+    "id": "H2",
+    "name": "H2-client-undefined-cookie",
+    "project": "hono",
+    "commit": "d6c0b0de",
+    "title": "fix(client): skip undefined header and cookie values (#5244)",
+    "absence_kind": "Wrong type in the project's own code (value typed as always present)",
+    "before_compiles_under_strict": true,
+    "ts_strict": false,
+    "ts_strictest": [],
+    "ts_eslint_strict": [
+      {
+        "file": "cases/H2-client-undefined-cookie/before.ts",
+        "line": 37,
+        "code": "@typescript-eslint/no-unnecessary-condition",
+        "message": "Unnecessary conditional, expected left-hand side of `??` operator to be possibly null or undefined."
+      }
+    ],
+    "ra_strict_at_bug": [],
+    "ra_strictest_at_bug": [],
+    "ra_other_sites": [],
+    "before_other_eslint": 1,
+    "ra_migration_sites": 0,
+    "ra_rule3_only": false,
+    "lines_changed": 4
+  },
+  {
+    "id": "H3",
+    "name": "H3-serve-static-empty",
+    "project": "hono",
+    "commit": "03a9416a",
+    "title": "fix(serve-static): treat empty string content as found (#5062)",
+    "absence_kind": "Empty value confused with absent (truthiness check)",
+    "before_compiles_under_strict": true,
+    "ts_strict": false,
+    "ts_strictest": [],
+    "ts_eslint_strict": [],
+    "ra_strict_at_bug": [],
+    "ra_strictest_at_bug": [],
+    "ra_other_sites": [],
+    "before_other_eslint": 0,
+    "ra_migration_sites": 1,
+    "ra_rule3_only": false,
+    "lines_changed": 9
+  },
+  {
+    "id": "H4",
+    "name": "H4-alb-request-context",
+    "project": "hono",
+    "commit": "7ebf8544",
+    "title": "fix(adapter/aws-lambda): add alb event requestContext undefined check for testing convenience (#3691)",
+    "absence_kind": "Malformed incoming event (field typed as required)",
+    "before_compiles_under_strict": true,
+    "ts_strict": false,
+    "ts_strictest": [],
+    "ts_eslint_strict": [],
+    "ra_strict_at_bug": [],
+    "ra_strictest_at_bug": [],
+    "ra_other_sites": [],
+    "before_other_eslint": 0,
+    "ra_migration_sites": 0,
+    "ra_rule3_only": false,
+    "lines_changed": 11
+  },
+  {
+    "id": "H5",
+    "name": "H5-lambda-edge-records",
+    "project": "hono",
+    "commit": "6cadf753",
+    "title": "fix(lambda-edge): fail with a descriptive error on a malformed event (#5358)",
+    "absence_kind": "Malformed incoming event (field typed as required) and unchecked array index",
+    "before_compiles_under_strict": true,
+    "ts_strict": false,
+    "ts_strictest": [
+      {
+        "file": "cases/H5-lambda-edge-records/before.ts",
+        "line": 18,
+        "code": "TS2532",
+        "message": "Object is possibly 'undefined'."
+      }
+    ],
+    "ts_eslint_strict": [],
+    "ra_strict_at_bug": [],
+    "ra_strictest_at_bug": [
+      {
+        "file": "cases/H5-lambda-edge-records/ra.ts",
+        "line": 22,
+        "code": "TS2532",
+        "message": "Object is possibly 'undefined'."
+      }
+    ],
+    "ra_other_sites": [],
+    "before_other_eslint": 2,
+    "ra_migration_sites": 0,
+    "ra_rule3_only": false,
+    "lines_changed": 8
+  },
+  {
+    "id": "M1",
+    "name": "M1-erbox-domid",
+    "project": "mermaid",
+    "commit": "6fe6cf71c",
+    "title": "fix: use nullish coalescing fallback for domId in erBox shape",
+    "absence_kind": "Value not yet assigned (Pending) used in a string",
+    "before_compiles_under_strict": true,
+    "ts_strict": false,
+    "ts_strictest": [],
+    "ts_eslint_strict": [
+      {
+        "file": "cases/M1-erbox-domid/before.ts",
+        "line": 20,
+        "code": "@typescript-eslint/restrict-plus-operands",
+        "message": "Invalid operand for a '+' operation. Operands must each be a number or string. Got `string | undefined`."
+      },
+      {
+        "file": "cases/M1-erbox-domid/before.ts",
+        "line": 31,
+        "code": "@typescript-eslint/no-unsafe-member-access",
+        "message": "Unsafe member access .attr on an `any` value."
+      }
+    ],
+    "ra_strict_at_bug": [],
+    "ra_strictest_at_bug": [],
+    "ra_other_sites": [],
+    "before_other_eslint": 6,
+    "ra_migration_sites": 0,
+    "ra_rule3_only": false,
+    "lines_changed": 8
+  },
+  {
+    "id": "M2",
+    "name": "M2-elk-nodedb",
+    "project": "mermaid",
+    "commit": "8b3057f27",
+    "title": "fix: guard nodeDb[node.id] against undefined",
+    "absence_kind": "Lookup in a table typed `any`",
+    "before_compiles_under_strict": true,
+    "ts_strict": false,
+    "ts_strictest": [],
+    "ts_eslint_strict": [
+      {
+        "file": "cases/M2-elk-nodedb/before.ts",
+        "line": 13,
+        "code": "@typescript-eslint/no-unsafe-member-access",
+        "message": "Unsafe member access .offset on an `any` value."
+      }
+    ],
+    "ra_strict_at_bug": [],
+    "ra_strictest_at_bug": [],
+    "ra_other_sites": [],
+    "before_other_eslint": 10,
+    "ra_migration_sites": 0,
+    "ra_rule3_only": false,
+    "lines_changed": 4
+  }
+]
