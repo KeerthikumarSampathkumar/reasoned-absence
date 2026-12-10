@@ -1,0 +1,39 @@
+name: Publish to npm
+
+# Runs when a release is published on GitHub. The same release also
+# triggers Zenodo, so one release gives a new DOI and a new npm version.
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+  id-token: write # lets npm verify the package was built here (provenance, trusted publishing)
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: typescript
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - run: npm ci
+      - run: npm test
+      - name: Check the release tag matches the package version
+        run: |
+          VERSION="$(node -p "require('./package.json').version")"
+          TAG="${GITHUB_REF_NAME#v}"
+          if [ "$VERSION" != "$TAG" ]; then
+            echo "Release tag ${GITHUB_REF_NAME} does not match package.json version ${VERSION}."
+            exit 1
+          fi
+      - run: npm publish --provenance --access public
+        env:
+          # Used for the first publish only. After switching to trusted
+          # publishing on npmjs.com, delete the NPM_TOKEN secret and these two lines.
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
