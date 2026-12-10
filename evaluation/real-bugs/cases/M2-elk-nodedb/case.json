@@ -1,0 +1,7 @@
+{
+  "id": "M2", "project": "mermaid", "commit": "8b3057f27",
+  "url": "https://github.com/mermaid-js/mermaid/commit/8b3057f27",
+  "title": "fix: guard nodeDb[node.id] against undefined",
+  "what_went_wrong": "The ELK renderer kept nodes in `nodeDb: Record<string, any>`. A node missing from it made nodeDb[node.id].offset = ... throw.",
+  "absence_kind": "Lookup in a table typed `any`"
+}
