@@ -1,0 +1,8 @@
+{
+  "id": "H5", "project": "hono", "commit": "6cadf753",
+  "url": "https://github.com/honojs/hono/commit/6cadf753",
+  "issue": "https://github.com/honojs/hono/issues/4417",
+  "title": "fix(lambda-edge): fail with a descriptive error on a malformed event (#5358)",
+  "what_went_wrong": "event.Records[0].cf.request was read without a guard. An event that was not a Lambda@Edge event failed with 'Cannot read properties of undefined (reading '0')', naming neither the adapter nor the missing field.",
+  "absence_kind": "Malformed incoming event (field typed as required) and unchecked array index"
+}
