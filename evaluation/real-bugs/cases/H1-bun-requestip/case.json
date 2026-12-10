@@ -1,0 +1,11 @@
+{
+  "id": "H1",
+  "project": "hono",
+  "commit": "7d6d04ea",
+  "url": "https://github.com/honojs/hono/commit/7d6d04ea",
+  "issue": "https://github.com/honojs/hono/issues/4429",
+  "title": "fix(adapter/bun): fix TypeError: null is not an object",
+  "what_went_wrong": "Bun's server.requestIP() returns null for closed requests and Unix sockets, but Hono's hand-written type said it always returns an object. Reading info.address crashed.",
+  "absence_kind": "Wrongly typed platform API (outside data)",
+  "ra_rule3_only": true
+}
