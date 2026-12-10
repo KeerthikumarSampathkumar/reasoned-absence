@@ -8,13 +8,13 @@ authors:
     affiliation: "Independent Researcher, Chengalpattu, India"
     email: derer07@gmail.com
     orcid: "https://orcid.org/0009-0005-5615-015X"
-version: 0.1.0
+version: 0.2.0
 doi: 10.5281/zenodo.25045019
 identifiers:
   - type: doi
     value: 10.5281/zenodo.25045019
     description: Zenodo archive of version 0.1.0
-date-released: 2026-12-09
+date-released: 2026-12-10
 license: Apache-2.0
 keywords:
   - null safety
