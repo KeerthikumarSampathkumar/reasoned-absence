@@ -8,7 +8,7 @@ on:
 
 permissions:
   contents: read
-  id-token: write # lets npm verify the package was built here (provenance, trusted publishing)
+  id-token: write # lets npm verify this workflow (trusted publishing) and record provenance
 
 jobs:
   publish:
@@ -22,6 +22,8 @@ jobs:
         with:
           node-version: 24
           registry-url: https://registry.npmjs.org
+      - name: Use a recent npm (trusted publishing needs 11.5.1 or later)
+        run: npm install -g npm@latest
       - run: npm ci
       - run: npm test
       - name: Check the release tag matches the package version
@@ -32,8 +34,5 @@ jobs:
             echo "Release tag ${GITHUB_REF_NAME} does not match package.json version ${VERSION}."
             exit 1
           fi
+      # Authenticates through npm trusted publishing: no token is stored anywhere.
       - run: npm publish --provenance --access public
-        env:
-          # Used for the first publish only. After switching to trusted
-          # publishing on npmjs.com, delete the NPM_TOKEN secret and these two lines.
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
