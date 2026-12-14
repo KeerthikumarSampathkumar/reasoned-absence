@@ -6,7 +6,7 @@ weaknesses in the security model are important findings.
 ## Reporting a problem
 
 Please report security problems privately, either through GitHub's "Report a vulnerability"
-option on this repository's Security tab, or by email to derer07@gmail.com. Do not open a public
+option on this repository's Security tab, or by email to deter07@gmail.com. Do not open a public
 issue.
 
 Useful reports include:
