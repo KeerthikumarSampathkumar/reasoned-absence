@@ -4,15 +4,15 @@
 Independent Researcher, Chengalpattu, India · <deter07@gmail.com>
 ORCID: [0009-0005-5615-015X](https://orcid.org/0009-0005-5615-015X)
 
-Version 0.2 · 10 December 2026 · DOI: [10.5281/zenodo.25051098](https://doi.org/10.5281/zenodo.25051098) (version 0.1: [10.5281/zenodo.25045019](https://doi.org/10.5281/zenodo.25045019))
+Version 0.3 · 17 December 2026 · DOI: [10.5281/zenodo.25051098](https://doi.org/10.5281/zenodo.25051098) (version 0.1: [10.5281/zenodo.25045019](https://doi.org/10.5281/zenodo.25045019))
 
-Code and data: this repository · TypeScript library: [reasoned-absence on npm](https://www.npmjs.com/package/reasoned-absence) · PDF: [Reasoned-Absence-Concept-Note-v0.2.pdf](Reasoned-Absence-Concept-Note-v0.2.pdf)
+Code and data: this repository · TypeScript library: [reasoned-absence on npm](https://www.npmjs.com/package/reasoned-absence) · PDF: [Reasoned-Absence-Concept-Note-v0.3.pdf](Reasoned-Absence-Concept-Note-v0.3.pdf)
 
 ## Abstract
 
 Reasoned Absence replaces the single, anonymous null with absence that carries a **reason** (such as NotFound, Pending or Withheld) and an **origin**, and requires every reason to be handled. Handlers can be declared once at a boundary as data-only policies, and a boundary adapter turns plain nulls from unchecked code into explained absences.
 
-The idea is implemented as a model-language prototype and as a TypeScript library with lint rules, published on npm. In the prototype, accepted programs never reached an unhandled absence in 81,312 randomised runs; in the library, the same held for 15,984 runs of programs accepted by the TypeScript compiler. On 13 real, already-fixed bugs from Hono, Excalidraw and Mermaid, TypeScript's strict mode caught none, Reasoned Absence 0.3 caught 4, and 3 of those were missed by every other tool tested. The real-bug study was done by one person and needs independent replication; a formal proof is also outstanding.
+The idea is implemented as a model-language prototype and as a TypeScript library with lint rules, published on npm. In the prototype, accepted programs never reached an unhandled absence in 81,312 randomised runs; in the library, the same held for 15,984 runs of programs accepted by the TypeScript compiler. In two studies of real, already-fixed bugs, TypeScript's strict mode caught none. Reasoned Absence caught 4 of 13 bugs from Hono, Excalidraw and Mermaid and, in a pre-registered second study, 4 of 14 fresh bugs from tRPC, TanStack Query, NestJS, tldraw and Zod; each time, 3 of its catches were missed by every other tool tested. Both studies were done by one person and need independent replication; a formal proof is also outstanding.
 
 ## The problem
 
@@ -146,30 +146,50 @@ On 13 real, already-fixed null and undefined bugs from Hono, Excalidraw and Merm
 - **Missed by all tools:** a cast that hid an absence, a wrong type in the project's own code, and a missing field inside incoming data.
 - **Cost:** no false alarms; 0 to 18 lines changed per case; 6 existing `if (!x)` or `x?.` checks had to be rewritten because an absent value is an object and never fails them.
 
-Version 0.4 added lint rules for casts, strings and null-style checks, designed from these results. On the same 13 bugs it catches 6 on its own and 11 with the other tools, with one harmless false alarm. Because the rules were designed from these bugs, this only confirms the fixes; version 0.4 still needs a fresh set of bugs.
+Version 0.4 added lint rules for casts, strings and null-style checks, designed from these results. On the same 13 bugs it catches 6 on its own and 11 with the other tools, but because the rules were designed from these bugs, that only confirms the fixes. Version 0.4 was therefore tested on fresh bugs.
+
+### Fresh bugs (version 0.4)
+
+The second study fixed its projects, selection rule, conversion rules and scoring in writing before any bug was looked at ([protocol and results](../evaluation/fresh-bugs/RESULTS.md)). Taking the newest qualifying fixes in order gave 14 bugs from tRPC, TanStack Query, NestJS, tldraw and Zod.
+
+| Tool | Bugs caught (of 14) |
+| --- | --- |
+| TypeScript strict | 0 |
+| TypeScript strictest | 2 |
+| typescript-eslint `strictTypeChecked` | 1, plus 1 indirectly |
+| Reasoned Absence 0.4 | 4 |
+| All tools together | 6 |
+
+- **Caught only by Reasoned Absence:** three bugs where `undefined` meant two things: a configuration value "not given" treated as "remove" (NestJS), missing previous options compared as if present, and a real `undefined` value treated as "no placeholder" (both TanStack Query).
+- **Missed by all tools:** 7 of 14, mostly values typed as always present but missing at run time, values passing through `any` or `unknown`, and built-in lookups.
+- **Strength of the catches:** one is clean; one depends on a clarification of how bug lines are marked, made before any scoring; one arises where a kept developer cast meets converted code; one is a forced change on the bug line, scored as in the first study. On the strictest reading, Reasoned Absence caught 1 of 14.
+- **Weakness found:** values passing through `any` or `unknown` hid the absence in 3 of the missed bugs; in one of them the adapter was applied but returned `any`.
+
+Across both studies, the consistent finding is that Reasoned Absence catches bugs where "missing" has more than one meaning, which nullable types cannot express.
 
 ## Limitations
 
 The results show the design works on generated programs and on a small set of real bugs; they do not yet show how well it works in general.
 
-- **Not independently checked.** One person (with AI assistance) chose the 13 real bugs, wrote the conversion rules, converted the code and reviewed the results, knowing where each bug was. An independent conversion is needed before these numbers are relied on.
-- **Small real-bug sample.** 13 bugs from 3 projects show patterns, not rates. Version 0.4 has not been measured on bugs it was not designed from.
+- **Not independently checked.** One person (with AI assistance) chose the real bugs, wrote the conversion rules, converted the code and reviewed the results. The second study fixed its rules in advance and converted each bug before marking where the bug was, but the converter still knew each fix's description. An independent conversion is needed before these numbers are relied on.
+- **Small real-bug samples.** 27 bugs from 8 projects show patterns, not rates.
 - **Extracted code.** Each real bug was checked as an extracted function with its types, not inside the full project build.
 - **Evidence, not proof.** Randomised testing cannot rule out cases the generator never produced; a formal soundness proof is needed.
 - **What types cannot see.** A wrong type in a project's own code, values typed `any`, and missing fields inside incoming data are beyond Reasoned Absence, as they are beyond other type-based tools. Incoming data needs schema validation.
 - **Adapter convention.** Values from outside the program must go through the adapter. The lint rule enforces this for listed modules and globals, but not for values handed in other ways.
+- **`any` hides absence.** A value typed `any`, or an Absent stored in an `unknown` field, raises no error; in version 0.4 the adapter itself returns `any` for `any` input.
 - **Strength varies by language.** Only TypeScript is implemented. Guarantees would be strongest in statically typed languages, weaker in dynamic ones, and partial in C and C++.
 - **Adoption cost.** Existing presence checks must be rewritten, and developers must learn the reasons and policies; whether that pays off in practice is untested.
 
 ## Next steps
 
-The work is public, the TypeScript library is released, and a first real-bug study is done. The next step is outside review: feedback from researchers in null safety and type systems, and someone other than the author repeating the real-bug conversion.
+The work is public, the TypeScript library is released, and two real-bug studies are done, the second pre-registered. The next step is outside review: feedback from researchers in null safety and type systems, and someone other than the author repeating the real-bug conversions.
 
 | Phase | Status |
 | --- | --- |
 | Protect and publish: GitHub repository, Zenodo DOI, Apache-2.0 licence | Done |
 | TypeScript library: `reasoned-absence` on npm, lint rules, 15,000-program fuzz | Done |
-| Real-bug check: 13 bugs from 3 projects, against strict TypeScript and typescript-eslint | Done |
+| Real-bug checks: 27 bugs from 8 projects in two studies, the second pre-registered | Done |
 | Outside review: expert feedback and an independent re-check of the bug results | **Now** |
 | Formal proof: soundness of the verifier, checked in a proof assistant | Next |
 | Java and the paper: comparison with NullAway, then a workshop paper | Later |
