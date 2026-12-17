@@ -1,0 +1,10 @@
+{
+  "id": "N1",
+  "project": "nestjs",
+  "commit": "c214393ad",
+  "url": "https://github.com/nestjs/nest/commit/c214393ad",
+  "title": "fix(core): reject controller hosts that are not strings or regexps",
+  "what_went_wrong": "A controller host list containing undefined (an unset environment variable) was used as a regular expression; matching against it accepted every host.",
+  "absence_kind": "Missing element inside configuration read from decorator metadata (outside data)",
+  "ra_rule3_only": true
+}
