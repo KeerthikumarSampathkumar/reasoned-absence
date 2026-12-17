@@ -1,0 +1,10 @@
+{
+  "id": "T3",
+  "project": "trpc",
+  "commit": "8edb20ac7",
+  "url": "https://github.com/trpc/trpc/commit/8edb20ac7",
+  "title": "fix(server): encode `undefined` subscription values in SSE stream (#8146)",
+  "what_went_wrong": "JSON.stringify(undefined) returns undefined although TypeScript types it as string; the stream then wrote the literal text 'data: undefined', which the client failed to parse.",
+  "absence_kind": "Platform API typed as never undefined (outside data)",
+  "ra_rule3_only": true
+}
