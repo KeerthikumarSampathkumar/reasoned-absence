@@ -128,6 +128,22 @@ class Runtime:
                             f"{a.cls}.{f} was never set during {ft.pending_until} "
                             f"[absent(Pending) from {v.origin}]")
 
+    def check_pending_read(self, fn, obj, f, v, loc):
+        """Read barrier: a field Pending until a phase that has passed must have been set.
+
+        The checker treats such a field as present in later phases. The phase-boundary check
+        above only looks at the direct fields of a phased function's arguments, so an object
+        reached another way (nested inside another, or returned by a call) is checked here,
+        when the field is read. A missing value becomes an explained stop, never an unhandled
+        absence. (Added December 2026, found while writing docs/FORMAL_CORE.md.)"""
+        ft = self.p.classes[obj.cls].fields[f]
+        if not ft.pending_until or not isinstance(v, Absent) or v.kind != "Pending":
+            return
+        if self.p.phase_index(fn.phase) > self.p.phase_index(ft.pending_until):
+            raise ControlledStop(
+                f"stopped at {loc}: {obj.cls}.{f} was never set during {ft.pending_until} "
+                f"[absent(Pending) from {v.origin}]")
+
     def block(self, fn, env, stmts, prefix):
         for i, s in enumerate(stmts):
             self.stmt(fn, env, s, f"{prefix}{i}")
@@ -150,7 +166,11 @@ class Runtime:
                 if f in vals:
                     o.fields[f] = env[vals[f]]
                 else:
-                    kind = "Pending" if "Pending" in ft.kinds else "NotApplicable"
+                    # Past the phase that sets a Pending field, it can no longer start Pending
+                    # (the checker then requires NotApplicable): see docs/FORMAL_CORE.md, section 4.
+                    past = ft.pending_until and \
+                        self.p.phase_index(fn.phase) > self.p.phase_index(ft.pending_until)
+                    kind = "Pending" if "Pending" in ft.kinds and not past else "NotApplicable"
                     o.fields[f] = None if self.mode == "baseline" else \
                         Absent(kind, f"new {cname} at {loc}", f"field {f} not set")
             env[dst] = o
@@ -160,6 +180,8 @@ class Runtime:
                 if not self.is_absent(env[obj]) else self._field_type_guess(f)
             val, dflt = self.use(fn, env[obj], obj, loc, ftype == "str")
             env[dst] = dflt if val is None else val.fields[f]
+            if val is not None and self.mode == "reasoned":
+                self.check_pending_read(fn, val, f, env[dst], loc)
         elif op == "set":
             _, obj, f, src = s
             val, dflt = self.use(fn, env[obj], obj, loc, True)

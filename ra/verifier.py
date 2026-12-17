@@ -29,6 +29,7 @@ PRIMS = {"str", "int"}
 MAX_STATEMENTS = 50_000
 MAX_VARIABLES = 2_000
 MAX_DEPTH = 64
+MAX_LOOP_PASSES = 64
 
 
 @dataclass(frozen=True)
@@ -181,11 +182,13 @@ class _FnVerifier:
                 self.err(loc, f"unknown class {cname}")
                 return st
             for f, ft in cls.fields.items():
+                # Phase-adjusted: past the phase that sets a Pending field, it counts as present.
+                kinds = self.field_type(cname, f, loc)[1]
                 if f in vals:
                     info = self.lookup(st, vals[f], loc)
                     if info:
-                        self.fits(info[1], ft, loc, f"field {cname}.{f}")
-                elif not ({"Pending", "NotApplicable"} & ft.kinds):
+                        self.fits(info[1], T(ft.name, frozenset(kinds)), loc, f"field {cname}.{f}")
+                elif not ({"Pending", "NotApplicable"} & kinds):
                     self.err(loc, f"field {cname}.{f} is always-present and must be set")
             st[dst] = (cname, {})
         elif op == "get":
@@ -209,7 +212,9 @@ class _FnVerifier:
             if not r:
                 return st
             st = self.use(st, obj, loc, f"writing {obj}.{f}", True)
-            self.fits(sinfo[1], r[0], loc, f"field {info[0]}.{f}")
+            # In a phase after the one that sets a Pending field, the field is treated as
+            # present, so it must not be written as absent(Pending) again.
+            self.fits(sinfo[1], T(r[0].name, frozenset(r[1])), loc, f"field {info[0]}.{f}")
         elif op == "len":
             _, dst, src = s
             st = self.use(st, src, loc, f"length of {src}", True)
@@ -279,15 +284,22 @@ class _FnVerifier:
             info = self.lookup(st, var, loc)
             if not info:
                 return st
+            # Iterate to a fixpoint: the state after the loop must cover every number of passes.
+            # The kinds only grow, so this settles; if it has not settled within the limit, the
+            # loop is rejected rather than accepted on an unfinished analysis. (Until December
+            # 2026 the loop stopped after 25 passes and accepted the program anyway, which was
+            # unsound for long chains of copies: see tests/loop_fixpoint_test.py.)
             cur = st
-            for _ in range(25):
+            for _ in range(MAX_LOOP_PASSES):
                 inside = dict(cur)
                 inside[var] = (cur[var][0], {})
                 after = self.block(inside, body, f"{loc}.body.")
                 nxt = self.merge(cur, after)
                 if repr(sorted(nxt.items())) == repr(sorted(cur.items())):
-                    break
+                    return cur
                 cur = nxt
+            self.err(loc, f"analysis of the loop on '{var}' did not settle within "
+                          f"{MAX_LOOP_PASSES} passes; rejected")
             return cur
         else:
             self.err(loc, f"unknown statement {op}")
