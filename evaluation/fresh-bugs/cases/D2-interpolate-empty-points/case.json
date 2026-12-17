@@ -1,0 +1,9 @@
+{
+  "id": "D2",
+  "project": "tldraw",
+  "commit": "6ba36a05c",
+  "url": "https://github.com/tldraw/tldraw/commit/6ba36a05c",
+  "title": "fix(tldraw): keep draw and highlight interpolation from throwing when one side has no points (#10771)",
+  "what_went_wrong": "When one side had no points, the padding loop read index -1 (undefined) and the interpolation then dereferenced it.",
+  "absence_kind": "Built-in array lookup out of range"
+}
