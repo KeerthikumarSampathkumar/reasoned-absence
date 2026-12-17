@@ -214,6 +214,9 @@ export default [
 
 - **`any` switches the checks off.** Values typed `any` are not checked. Enable the
   `@typescript-eslint/no-unsafe-*` rules, and wrap untyped libraries with `wrapUnchecked`.
+  In 0.4, `fromNullable` and `wrapUnchecked` given a value typed `any` also return `any`, so the
+  absence is lost; give the result a type (`const host: Host | Absent<"Unknown"> = fromNullable(meta)`).
+  Likewise, an `Absent` stored in a field typed `unknown` raises no error.
 - **Unchecked libraries and globals must be listed.** `no-unchecked-import` only knows about the
   modules and globals you list. Without it, TypeScript trusts a library's type definitions.
 - **`no-unchecked-import` reads syntax, not types.** It follows imports, `require` calls and
