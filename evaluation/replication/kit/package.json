@@ -1,0 +1,12 @@
+{
+  "name": "reasoned-absence-replication-kit",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "tsc -p tsconfig.json --pretty false"
+  },
+  "dependencies": {
+    "reasoned-absence": "0.4.0",
+    "typescript": "5.9.3"
+  }
+}
