@@ -1,0 +1,9 @@
+{
+  "id": "Q2",
+  "project": "tanstack-query",
+  "commit": "6b849cff2",
+  "url": "https://github.com/TanStack/query/commit/6b849cff2",
+  "title": "fix(query-core): keep a placeholder that select maps to undefined (#12575)",
+  "what_went_wrong": "A memoized placeholder whose selected value is undefined was treated as 'no placeholder', so a disabled or loading query with keepPreviousData looped between pending and success.",
+  "absence_kind": "undefined used both as a real value and as 'missing'"
+}
