@@ -38,6 +38,7 @@ Instead of `NullPointerException at handle:1: 'c' is null`, you get
 | Security tests | 23 of 23 pass |
 | TypeScript: 15,000 generated programs | 0 misbehaviours in 15,984 runs of accepted programs |
 | 13 real bugs from Hono, Excalidraw, Mermaid | TypeScript strict 0; Reasoned Absence 0.3: 4, 3 of them missed by all other tools; 0.4: 6 (designed from these bugs) ([details](evaluation/real-bugs/RESULTS.md)) |
+| 14 fresh bugs from tRPC, TanStack Query, NestJS, tldraw, Zod (pre-registered) | TypeScript strict 0; strictest 2; typescript-eslint 1; Reasoned Absence 0.4: 4, 3 of them missed by all other tools ([details](evaluation/fresh-bugs/RESULTS.md)) |
 | TypeScript: 19 example programs | Same accept/reject verdicts as the prototype (P06 at run time, P11 by lint rule: see results) |
 
 ## Repository layout
@@ -54,6 +55,7 @@ Instead of `NullPointerException at handle:1: 'c' is null`, you get
 | `results/` | JSON output of the last run |
 | `docs/CONCEPT_NOTE.md` | Concept note |
 | `evaluation/real-bugs/` | Phase 3: 13 real bugs, method, results |
+| `evaluation/fresh-bugs/` | Pre-registered study of version 0.4 on 14 fresh bugs: protocol, candidate log, results |
 | `typescript/` | TypeScript library, its tests and randomised soundness test ([README](typescript/README.md)) |
 
 ## Running the tests
