@@ -1,0 +1,9 @@
+{
+  "id": "N2",
+  "project": "nestjs",
+  "commit": "c6c33f9b6",
+  "url": "https://github.com/nestjs/nest/commit/c6c33f9b6",
+  "title": "fix(core): keep the default of a csp directive set to undefined",
+  "what_went_wrong": "A CSP directive set to undefined (a value missing from configuration) was treated like null, removing the default directive instead of keeping it.",
+  "absence_kind": "undefined ('not given') conflated with null ('remove') in user configuration"
+}
