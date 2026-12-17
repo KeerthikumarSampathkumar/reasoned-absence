@@ -1,0 +1,9 @@
+{
+  "id": "T2",
+  "project": "trpc",
+  "commit": "5708c6f42",
+  "url": "https://github.com/trpc/trpc/commit/5708c6f42",
+  "title": "fix(client): keep wsLink's lastEventId at an event without an id (#8199)",
+  "what_went_wrong": "A subscription event without an id overwrote the tracked lastEventId with undefined, so a reconnect resumed from the start instead of after the last tracked event.",
+  "absence_kind": "Optional field of incoming data copied over a tracked value"
+}
