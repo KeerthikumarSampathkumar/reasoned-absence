@@ -83,6 +83,15 @@ The most useful feedback right now:
 
 Please open an issue, or email the author. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
+## Related projects
+
+The same method (a value carries the context it would otherwise hide, and a checker makes code
+handle it) applied to two other questions:
+
+- [Keyed Values](https://github.com/KeerthikumarSampathkumar/keyed-values): *what* does a cached
+  value depend on? ([DOI](https://doi.org/10.5281/zenodo.25232783))
+- [Reasoned Freshness](https://github.com/KeerthikumarSampathkumar/reasoned-freshness): *how old* is a value?
+
 ## Citing
 
 Sampathkumar, K. (2026). *Reasoned Absence: null values that carry a reason and an origin* (Version 0.5.0). Zenodo. https://doi.org/10.5281/zenodo.25322354
