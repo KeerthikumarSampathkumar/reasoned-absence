@@ -44,9 +44,23 @@ export function match<V, H extends Handlers<V>>(value: V, handlers: H): HandlerR
  * JSON, a legacy API) into an explained absence: `absent(Unknown)` with
  * the source name and the call site.
  */
-export function fromNullable<T>(value: T, source: string): NonNullable<T> | Absent<"Unknown"> {
-  return adapt(value, source, fromNullable);
+export function fromNullable<T>(value: T, source: string): Adapted<T> {
+  return adapt(value, source, fromNullable) as Adapted<T>;
 }
+
+declare const untyped: unique symbol;
+
+/**
+ * What the adapter returns for a value typed `any`. `NonNullable<any> | Absent` would collapse to
+ * `any` and lose the absence, so this type can't be used for anything: say what the value is
+ * instead, with a type argument (`fromNullable<Host>(meta, "meta")`).
+ */
+export interface UntypedAdapterResult {
+  readonly [untyped]: "The adapter was given a value typed any. Pass a type argument, for example fromNullable<Host>(value, source).";
+}
+
+/** The adapter's result type: the present value or `Absent<"Unknown">`, kept even for `any`. */
+export type Adapted<T> = 0 extends 1 & T ? UntypedAdapterResult : NonNullable<T> | Absent<"Unknown">;
 
 function adapt<T>(value: T, source: string, skip: Function): NonNullable<T> | Absent<"Unknown"> {
   if (value === null || value === undefined) {
@@ -65,8 +79,8 @@ function adapt<T>(value: T, source: string, skip: Function): NonNullable<T> | Ab
 export function wrapUnchecked<A extends unknown[], R>(
   fn: (...args: A) => R,
   source: string,
-): (...args: A) => NonNullable<R> | Absent<"Unknown"> {
-  const wrapped = (...args: A) => adapt(fn(...args), source, wrapped);
+): (...args: A) => Adapted<R> {
+  const wrapped = (...args: A): Adapted<R> => adapt(fn(...args), source, wrapped) as Adapted<R>;
   return wrapped;
 }
 

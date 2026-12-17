@@ -11,7 +11,7 @@ export {
   isAbsent,
   isPresent,
 } from "./absent.js";
-export { match, fromNullable, wrapUnchecked, type ExhaustiveHandlers, type FallbackHandlers, type Handlers, type HandlerResult } from "./match.js";
+export { match, fromNullable, wrapUnchecked, type Adapted, type UntypedAdapterResult, type ExhaustiveHandlers, type FallbackHandlers, type Handlers, type HandlerResult } from "./match.js";
 export {
   withPolicy,
   validatePolicy,
