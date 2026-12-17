@@ -56,6 +56,7 @@ Instead of `NullPointerException at handle:1: 'c' is null`, you get
 | `docs/CONCEPT_NOTE.md` | Concept note |
 | `evaluation/real-bugs/` | Phase 3: 13 real bugs, method, results |
 | `evaluation/fresh-bugs/` | Pre-registered study of version 0.4 on 14 fresh bugs: protocol, candidate log, results |
+| `evaluation/replication/` | Blind replication kit for both bug studies, and the script that scores a returned kit |
 | `typescript/` | TypeScript library, its tests and randomised soundness test ([README](typescript/README.md)) |
 
 ## Running the tests
