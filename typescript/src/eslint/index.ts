@@ -10,6 +10,7 @@
 import type { ESLint, Linter, Rule } from "eslint";
 import noAbsentCast from "./no-absent-cast.js";
 import noAbsentInString from "./no-absent-in-string.js";
+import noAbsentInUnknown from "./no-absent-in-unknown.js";
 import noCatchAllInPolicy from "./no-catch-all-in-policy.js";
 import noPresenceCheckOnAbsent from "./no-presence-check-on-absent.js";
 import noUncheckedImport from "./no-unchecked-import.js";
@@ -20,11 +21,12 @@ export const rules: Record<string, Rule.RuleModule> = {
   // Type-aware: need parserOptions.projectService (see recommendedTypeChecked).
   "no-absent-cast": noAbsentCast,
   "no-absent-in-string": noAbsentInString,
+  "no-absent-in-unknown": noAbsentInUnknown,
   "no-presence-check-on-absent": noPresenceCheckOnAbsent,
 };
 
 const plugin: ESLint.Plugin & { configs: { recommended: Linter.Config; recommendedTypeChecked: Linter.Config } } = {
-  meta: { name: "reasoned-absence/eslint", version: "0.4.0" },
+  meta: { name: "reasoned-absence/eslint", version: "0.5.0" },
   rules,
   configs: { recommended: {}, recommendedTypeChecked: {} },
 };
@@ -47,6 +49,7 @@ plugin.configs.recommendedTypeChecked = {
     ...plugin.configs.recommended.rules,
     "reasoned-absence/no-absent-cast": "error",
     "reasoned-absence/no-absent-in-string": "error",
+    "reasoned-absence/no-absent-in-unknown": "error",
     "reasoned-absence/no-presence-check-on-absent": "error",
   },
 };
