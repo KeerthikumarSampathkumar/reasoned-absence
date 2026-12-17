@@ -1,0 +1,9 @@
+{
+  "id": "N3",
+  "project": "nestjs",
+  "commit": "9ac0f1d40",
+  "url": "https://github.com/nestjs/nest/commit/9ac0f1d40",
+  "title": "fix(common): reject files when the file type validator has no type",
+  "what_went_wrong": "A file type given as undefined (an unset environment variable) became new RegExp(undefined), an empty pattern that accepted every MIME type.",
+  "absence_kind": "Required option that is missing at run time although its type says it is always present"
+}
