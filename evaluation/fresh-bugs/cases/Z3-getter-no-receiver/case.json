@@ -1,0 +1,10 @@
+{
+  "id": "Z3",
+  "project": "zod",
+  "commit": "212b9417",
+  "url": "https://github.com/colinhacks/zod/commit/212b9417",
+  "title": "fix(v4): let a prototype method getter answer a bare call so vi.spyOn works (#6488)",
+  "what_went_wrong": "vitest's spyOn calls a prototype getter with no receiver; `this` was undefined and reading this.safeParseAsync threw.",
+  "absence_kind": "`this` missing because outside code called a getter without a receiver",
+  "ra_rule3_only": false
+}
