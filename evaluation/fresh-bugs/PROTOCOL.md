@@ -104,7 +104,7 @@ In short:
 - `ra.ts` is written **before** the `// BUG` marker is added to it.
 - The converted file is committed, then the marker is added in a separate commit that changes
   nothing else.
-- The git history shows the order.
+- The author's working copy records the order as separate commits (listed in RESULTS.md).
 
 The converter still knows the fix commit message, so this blinding is only partial.
 

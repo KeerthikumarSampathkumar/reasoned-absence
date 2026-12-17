@@ -123,7 +123,10 @@ caught 3 bugs that no other tool caught.
 - **Not independent.** As in phase 3, one person with AI assistance selected, extracted, converted
   and reviewed the bugs.
   - The protocol was fixed in advance.
-  - The converted files were committed before the bug markers were placed (see the git history).
+  - The converted files were committed before the bug markers were placed.
+  - These steps were recorded as separate commits in the author's working copy (listed in
+    *Order of work* below). The study was uploaded to GitHub in one go, so the public history
+    doesn't show this order, and the protocol has no public timestamp from before the study.
   - The converter still knew each fix's commit message, so the blinding is only partial.
 - **Small sample.** 14 bugs from 5 projects show patterns, not rates.
 - **Amendment 1** was made after 11 of the 14 cases had been extracted, and it changed one
@@ -133,3 +136,16 @@ caught 3 bugs that no other tool caught.
   marked `// simplified`.
 - **The bug-line choice decides the scoring,** as in phase 3. A tool that flags a related line
   just above or below the bug line isn't credited.
+
+## Order of work
+
+The commits in the author's working copy, oldest first. They are not visible on GitHub,
+because the study was uploaded in one go.
+
+| Commit | Time (UTC) | Step |
+| --- | --- | --- |
+| `51092d0` | 2026-12-16 14:33:23 | pre-registered protocol |
+| `7e753ed` | 2026-12-16 14:37:54 | candidate log (14 bugs selected) |
+| `5c89092` | 2026-12-16 14:49:03 | extracted and converted cases (bug markers not yet placed in ra.ts) |
+| `38c6c20` | 2026-12-16 14:49:11 | place bug markers in ra.ts (no other change) |
+| `b496113` | 2026-12-16 14:51:10 | results, review and reproducible run |
