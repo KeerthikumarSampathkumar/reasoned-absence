@@ -1,6 +1,6 @@
 # Reasoned Absence
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25322354.svg)](https://doi.org/10.5281/zenodo.25322354)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25045018.svg)](https://doi.org/10.5281/zenodo.25045018)
 
 **Null values that say why they are missing, and a checker that makes sure every reason is handled.**
 
@@ -84,6 +84,8 @@ Please open an issue, or email the author. See [CONTRIBUTING.md](CONTRIBUTING.md
 ## Citing
 
 Sampathkumar, K. (2026). *Reasoned Absence: null values that carry a reason and an origin* (Version 0.5.0). Zenodo. https://doi.org/10.5281/zenodo.25322354
+
+To cite all versions, use https://doi.org/10.5281/zenodo.25045018, which always resolves to the newest release.
 
 See also [CITATION.cff](CITATION.cff), or use the "Cite this repository" button on GitHub.
 

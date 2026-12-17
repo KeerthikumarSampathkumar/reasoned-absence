@@ -12,6 +12,9 @@ version: 0.5.0
 doi: 10.5281/zenodo.25322354
 identifiers:
   - type: doi
+    value: 10.5281/zenodo.25045018
+    description: All versions (always resolves to the newest release)
+  - type: doi
     value: 10.5281/zenodo.25322354
     description: Zenodo archive of version 0.5.0
   - type: doi
