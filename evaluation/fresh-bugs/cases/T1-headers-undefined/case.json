@@ -1,0 +1,9 @@
+{
+  "id": "T1",
+  "project": "trpc",
+  "commit": "04cf0abc3",
+  "url": "https://github.com/trpc/trpc/commit/04cf0abc3",
+  "title": "fix(client): leave out headers whose value is undefined (#8262)",
+  "what_went_wrong": "A header the caller set to undefined was passed to fetch, which sent it as the literal string \"undefined\".",
+  "absence_kind": "Own optional data passed on to a platform API"
+}
