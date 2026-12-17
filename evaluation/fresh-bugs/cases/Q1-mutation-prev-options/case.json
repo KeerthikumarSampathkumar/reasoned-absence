@@ -1,0 +1,9 @@
+{
+  "id": "Q1",
+  "project": "tanstack-query",
+  "commit": "331f45a2d",
+  "url": "https://github.com/TanStack/query/commit/331f45a2d",
+  "title": "fix(query-core): skip observerOptionsUpdated on MutationObserver construction (#12743)",
+  "what_went_wrong": "On construction there are no previous options; comparing the new options with undefined reported them as changed, so a spurious observerOptionsUpdated event fired.",
+  "absence_kind": "Not-yet-set value (previous options) compared as if present"
+}
