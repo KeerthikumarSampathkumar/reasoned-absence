@@ -190,6 +190,7 @@ export default [
 | `no-catch-all-in-policy` | no | A `catch` block inside a `withPolicy` body that never rethrows, which could swallow a policy's propagate signal. |
 | `no-absent-cast` | yes | A cast (`x as T`) that removes a possible `Absent` from the type, as `as` used to hide `null`. |
 | `no-absent-in-string` | yes | A possibly absent value in `+` with a string or in a template literal, where it would silently become text. |
+| `no-absent-in-unknown` | yes | A possibly absent value stored where the type is `unknown` or `any` (assignments, typed declarations, object properties), where the absence would vanish from the types. Function arguments are not checked. |
 | `no-presence-check-on-absent` | yes | `if (!x)`, `if (x)`, `x?.y`, `x ?? y`, `x || y` and `x == null` on a value that may be `Absent`. An `Absent` is an object, so these checks never detect it. |
 
 ```
@@ -214,9 +215,10 @@ export default [
 
 - **`any` switches the checks off.** Values typed `any` are not checked. Enable the
   `@typescript-eslint/no-unsafe-*` rules, and wrap untyped libraries with `wrapUnchecked`.
-  In 0.4, `fromNullable` and `wrapUnchecked` given a value typed `any` also return `any`, so the
-  absence is lost; give the result a type (`const host: Host | Absent<"Unknown"> = fromNullable(meta)`).
-  Likewise, an `Absent` stored in a field typed `unknown` raises no error.
+  Since 0.5, `fromNullable` and `wrapUnchecked` given a value typed `any` return
+  `UntypedAdapterResult`, which can't be used: say what the value is with a type argument
+  (`fromNullable<Host>(meta, "meta")`, `wrapUnchecked<[string], Host>(lib.get, "lib.get")`).
+  `no-absent-in-unknown` reports an `Absent` stored where the type is `unknown` or `any`.
 - **Unchecked libraries and globals must be listed.** `no-unchecked-import` only knows about the
   modules and globals you list. Without it, TypeScript trusts a library's type definitions.
 - **`no-unchecked-import` reads syntax, not types.** It follows imports, `require` calls and
@@ -238,7 +240,7 @@ export default [
 
 ```
 npm install
-npm test                     # 95 tests: examples, security, runtime scenarios, lint rules
+npm test                     # 105 tests: examples, security, runtime scenarios, lint rules
 npm run typecheck:tests      # the rejected examples must fail to compile where marked
 npm run fuzz                 # randomised soundness test (about a minute)
 ```

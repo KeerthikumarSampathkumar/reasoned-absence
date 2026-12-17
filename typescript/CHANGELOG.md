@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.5.0 (17 December 2026)
+
+Fixes for the weakness found by the pre-registered fresh-bug study (see `evaluation/fresh-bugs`
+in the repository). Not measured on those bugs, since they found the weakness.
+
+- **Breaking (types only):** `fromNullable` and `wrapUnchecked` given a value typed `any` now
+  return `UntypedAdapterResult` instead of `any`. Before, `NonNullable<any> | Absent` collapsed to
+  `any` and the possible absence was lost. Pass a type argument to keep it:
+  `fromNullable<Host>(meta, "meta")`. Run-time behaviour is unchanged.
+- New exported types `Adapted<T>` and `UntypedAdapterResult`.
+- New type-aware lint rule `no-absent-in-unknown`, in `recommendedTypeChecked`: reports a possibly
+  absent value stored where the type is `unknown` or `any`.
+
 ## 0.4.0 (10 December 2026)
 
 Improvements from the evaluation on 13 real bugs (see `evaluation/real-bugs` in the repository).
