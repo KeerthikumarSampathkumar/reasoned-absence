@@ -1,0 +1,9 @@
+{
+  "id": "Q3",
+  "project": "tanstack-query",
+  "commit": "86e79571f",
+  "url": "https://github.com/TanStack/query/commit/86e79571f",
+  "title": "fix(query-core): shallowEqualObjects ignores key-set differences when counts match (#10777)",
+  "what_went_wrong": "A key missing from b reads as undefined, which equals a's value when that is undefined, so objects with different key sets compared as equal.",
+  "absence_kind": "Missing property read as undefined (built-in lookup)"
+}
