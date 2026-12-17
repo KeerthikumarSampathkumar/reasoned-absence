@@ -1,0 +1,593 @@
+{
+ "trpc": [
+  {
+   "commit": "72a41fc8f",
+   "decision": "exclude",
+   "reason": "OpenAPI schema generator: logic about how optional/undefined *types* are described; no null value used at runtime"
+  },
+  {
+   "commit": "7b4751764",
+   "decision": "exclude",
+   "reason": "test only"
+  },
+  {
+   "commit": "d267a4d8a",
+   "decision": "exclude",
+   "reason": "OpenAPI schema generator: logic about how optional/undefined *types* are described; no null value used at runtime"
+  },
+  {
+   "commit": "a7696598d",
+   "decision": "exclude",
+   "reason": "refactor"
+  },
+  {
+   "commit": "04cf0abc3",
+   "decision": "include",
+   "id": "T1",
+   "reason": "T1: header with value undefined sent as the string \"undefined\" (wrong output)"
+  },
+  {
+   "commit": "90c2e4ee3",
+   "decision": "exclude",
+   "reason": "OpenAPI schema generator: logic about how optional/undefined *types* are described; no null value used at runtime"
+  },
+  {
+   "commit": "2cb0bb7da",
+   "decision": "exclude",
+   "reason": "test only"
+  },
+  {
+   "commit": "1cfd02b77",
+   "decision": "exclude",
+   "reason": "feature"
+  },
+  {
+   "commit": "05a5812a1",
+   "decision": "exclude",
+   "reason": "feature"
+  },
+  {
+   "commit": "33320079c",
+   "decision": "exclude",
+   "reason": "feature"
+  },
+  {
+   "commit": "8ec0609ed",
+   "decision": "exclude",
+   "reason": "feature"
+  },
+  {
+   "commit": "e79055e10",
+   "decision": "exclude",
+   "reason": "feature"
+  },
+  {
+   "commit": "886a5ab63",
+   "decision": "exclude",
+   "reason": "OpenAPI schema generator: logic about how optional/undefined *types* are described; no null value used at runtime"
+  },
+  {
+   "commit": "47e10d981",
+   "decision": "exclude",
+   "reason": "OpenAPI schema generator: logic about how optional/undefined *types* are described; no null value used at runtime"
+  },
+  {
+   "commit": "7fbfd216a",
+   "decision": "exclude",
+   "reason": "error-reporting flow (createContext throws); no null value used as present"
+  },
+  {
+   "commit": "6ceab49a2",
+   "decision": "exclude",
+   "reason": "OpenAPI schema generator: logic about how optional/undefined *types* are described; no null value used at runtime"
+  },
+  {
+   "commit": "268f5ba78",
+   "decision": "exclude",
+   "reason": "OpenAPI schema generator: logic about how optional/undefined *types* are described; no null value used at runtime"
+  },
+  {
+   "commit": "f6d113b3a",
+   "decision": "exclude",
+   "reason": "dependency update"
+  },
+  {
+   "commit": "5708c6f42",
+   "decision": "include",
+   "id": "T2",
+   "reason": "T2: incoming ws event without id overwrote lastEventId with undefined (wrong output)"
+  },
+  {
+   "commit": "2071fb579",
+   "decision": "exclude",
+   "reason": "feature"
+  },
+  {
+   "commit": "4dd5bc7a7",
+   "decision": "exclude",
+   "reason": "error flow for unserialisable values; not local"
+  },
+  {
+   "commit": "da87a306a",
+   "decision": "exclude",
+   "reason": "validation of malformed incoming frames; not local (new validators)"
+  },
+  {
+   "commit": "95544c151",
+   "decision": "exclude",
+   "reason": "error-reporting flow"
+  },
+  {
+   "commit": "5a966dea7",
+   "decision": "exclude",
+   "reason": "error-reporting flow"
+  },
+  {
+   "commit": "974d20526",
+   "decision": "exclude",
+   "reason": "documentation"
+  },
+  {
+   "commit": "84adfefcd",
+   "decision": "exclude",
+   "reason": "security merge commit without description"
+  },
+  {
+   "commit": "811de989c",
+   "decision": "exclude",
+   "reason": "security merge commit without description"
+  },
+  {
+   "commit": "3c0b92730",
+   "decision": "exclude",
+   "reason": "security merge commit without description"
+  },
+  {
+   "commit": "847952a17",
+   "decision": "exclude",
+   "reason": "OpenAPI schema generator: logic about how optional/undefined *types* are described; no null value used at runtime"
+  },
+  {
+   "commit": "8ae35bcb1",
+   "decision": "exclude",
+   "reason": "OpenAPI schema generator: logic about how optional/undefined *types* are described; no null value used at runtime"
+  },
+  {
+   "commit": "8edb20ac7",
+   "decision": "include",
+   "id": "T3",
+   "reason": "T3: JSON.stringify(undefined) returns undefined though typed string; written as literal 'undefined' (wrong output)"
+  }
+ ],
+ "trpc_note": "d54ef7283 was opened while reading ahead, after the quota of 3 was reached; it is not counted or used.",
+ "query": [
+  {
+   "commit": "196186315",
+   "decision": "exclude",
+   "reason": "type-level change only (NoInfer typing)"
+  },
+  {
+   "commit": "331f45a2d",
+   "decision": "include",
+   "id": "Q1",
+   "reason": "Q1: prevOptions undefined on construction compared as if present; spurious observerOptionsUpdated (wrong output)"
+  },
+  {
+   "commit": "6b849cff2",
+   "decision": "include",
+   "id": "Q2",
+   "reason": "Q2: placeholder that select maps to undefined treated as no placeholder (undefined conflated with absent; wrong output)"
+  },
+  {
+   "commit": "d68780535",
+   "decision": "exclude",
+   "reason": "feature release"
+  },
+  {
+   "commit": "0ca0523f3",
+   "decision": "exclude",
+   "reason": "documentation"
+  },
+  {
+   "commit": "56d98b0d4",
+   "decision": "exclude",
+   "reason": "documentation"
+  },
+  {
+   "commit": "2cdba6053",
+   "decision": "exclude",
+   "reason": "type-level overload change only"
+  },
+  {
+   "commit": "86e79571f",
+   "decision": "include",
+   "id": "Q3",
+   "reason": "Q3: missing key in b read as undefined and equal to a's undefined value (wrong output)"
+  }
+ ],
+ "query_note": "8be136b02, 0addcd2a9, fce89ddf7 and 3212966a3 were opened while reading ahead, after the quota was reached; not counted or used.",
+ "nest": [
+  {
+   "commit": "c214393ad",
+   "decision": "include",
+   "id": "N1",
+   "reason": "N1: undefined controller host (unset env variable) matched every host (wrong output)"
+  },
+  {
+   "commit": "0da6b9b3f",
+   "decision": "exclude",
+   "reason": "memory retention of message data; no null value used as present"
+  },
+  {
+   "commit": "c6c33f9b6",
+   "decision": "include",
+   "id": "N2",
+   "reason": "N2: CSP directive set to undefined treated as 'remove' instead of 'not given' (wrong output)"
+  },
+  {
+   "commit": "9ac0f1d40",
+   "decision": "include",
+   "id": "N3",
+   "reason": "N3: missing file type (unset env variable) matched every MIME type (wrong output)"
+  }
+ ],
+ "tldraw": [
+  {
+   "commit": "10c7b62eb",
+   "decision": "exclude",
+   "reason": "feature, performance or chore; not a bug fix about a missing value"
+  },
+  {
+   "commit": "1b133811b",
+   "decision": "exclude",
+   "reason": "feature, performance or chore; not a bug fix about a missing value"
+  },
+  {
+   "commit": "52de707a7",
+   "decision": "exclude",
+   "reason": "feature, performance or chore; not a bug fix about a missing value"
+  },
+  {
+   "commit": "9fda5fdaf",
+   "decision": "exclude",
+   "reason": "feature, performance or chore; not a bug fix about a missing value"
+  },
+  {
+   "commit": "188681fc1",
+   "decision": "exclude",
+   "reason": "feature, performance or chore; not a bug fix about a missing value"
+  },
+  {
+   "commit": "f68e78a40",
+   "decision": "exclude",
+   "reason": "menu anchor absent before mount, but the fix is not local (5 files, 259 lines)"
+  },
+  {
+   "commit": "16f2ecb23",
+   "decision": "exclude",
+   "reason": "feature, performance or chore; not a bug fix about a missing value"
+  },
+  {
+   "commit": "7c4209b58",
+   "decision": "exclude",
+   "reason": "feature, performance or chore; not a bug fix about a missing value"
+  },
+  {
+   "commit": "780825d98",
+   "decision": "exclude",
+   "reason": "feature, performance or chore; not a bug fix about a missing value"
+  },
+  {
+   "commit": "f6b1000b0",
+   "decision": "exclude",
+   "reason": "logic error (origin comparison)"
+  },
+  {
+   "commit": "a5daf389a",
+   "decision": "exclude",
+   "reason": "feature, performance or chore; not a bug fix about a missing value"
+  },
+  {
+   "commit": "eb83b4599",
+   "decision": "exclude",
+   "reason": "feature, performance or chore; not a bug fix about a missing value"
+  },
+  {
+   "commit": "ba7a824ad",
+   "decision": "exclude",
+   "reason": "feature, performance or chore; not a bug fix about a missing value"
+  },
+  {
+   "commit": "96704ae4d",
+   "decision": "exclude",
+   "reason": "explicit throw when a React context provider is missing; no null value used as present"
+  },
+  {
+   "commit": "f86f22608",
+   "decision": "exclude",
+   "reason": "UI styling"
+  },
+  {
+   "commit": "58b9f1102",
+   "decision": "exclude",
+   "reason": "feature, performance or chore; not a bug fix about a missing value"
+  },
+  {
+   "commit": "8dd259e37",
+   "decision": "exclude",
+   "reason": "feature, performance or chore; not a bug fix about a missing value"
+  },
+  {
+   "commit": "ed67f890d",
+   "decision": "exclude",
+   "reason": "resource exhaustion (image sizes); message only quotes a null error"
+  },
+  {
+   "commit": "b10d9c73e",
+   "decision": "exclude",
+   "reason": "feature, performance or chore; not a bug fix about a missing value"
+  },
+  {
+   "commit": "5eaf54367",
+   "decision": "exclude",
+   "reason": "logic errors (labels, shortcuts)"
+  },
+  {
+   "commit": "2e1c341f8",
+   "decision": "exclude",
+   "reason": "feature, performance or chore; not a bug fix about a missing value"
+  },
+  {
+   "commit": "7e231290b",
+   "decision": "exclude",
+   "reason": "feature, performance or chore; not a bug fix about a missing value"
+  },
+  {
+   "commit": "76852fd96",
+   "decision": "exclude",
+   "reason": "timeout configuration"
+  },
+  {
+   "commit": "bd4b46d59",
+   "decision": "exclude",
+   "reason": "feature, performance or chore; not a bug fix about a missing value"
+  },
+  {
+   "commit": "a6f7b0349",
+   "decision": "exclude",
+   "reason": "zero-size media and unhandled rejection; no null value used as present"
+  },
+  {
+   "commit": "7dc5f4aaa",
+   "decision": "exclude",
+   "reason": "feature, performance or chore; not a bug fix about a missing value"
+  },
+  {
+   "commit": "fd4a9d669",
+   "decision": "exclude",
+   "reason": "connection retry"
+  },
+  {
+   "commit": "ccf6cccc2",
+   "decision": "exclude",
+   "reason": "translations"
+  },
+  {
+   "commit": "bfe77e74f",
+   "decision": "exclude",
+   "reason": "name read from the wrong data source; fix is not local (9 files)"
+  },
+  {
+   "commit": "da9f47120",
+   "decision": "exclude",
+   "reason": "feature, performance or chore; not a bug fix about a missing value"
+  },
+  {
+   "commit": "165ade544",
+   "decision": "exclude",
+   "reason": "feature, performance or chore; not a bug fix about a missing value"
+  },
+  {
+   "commit": "bb00d8aa4",
+   "decision": "exclude",
+   "reason": "feature, performance or chore; not a bug fix about a missing value"
+  },
+  {
+   "commit": "f873af22b",
+   "decision": "exclude",
+   "reason": "feature, performance or chore; not a bug fix about a missing value"
+  },
+  {
+   "commit": "7b7e23946",
+   "decision": "exclude",
+   "reason": "feature, performance or chore; not a bug fix about a missing value"
+  },
+  {
+   "commit": "5662ecb9b",
+   "decision": "exclude",
+   "reason": "feature, performance or chore; not a bug fix about a missing value"
+  },
+  {
+   "commit": "e9dc64466",
+   "decision": "exclude",
+   "reason": "reactive cache invalidation after delete; design-level, not local"
+  },
+  {
+   "commit": "2cf23f0cd",
+   "decision": "include",
+   "id": "D1",
+   "reason": "D1: scribble session removed by timeout, then used by id mid-stroke ('Session not found' crash)"
+  },
+  {
+   "commit": "363f03cec",
+   "decision": "exclude",
+   "reason": "feature, performance or chore; not a bug fix about a missing value"
+  },
+  {
+   "commit": "6ba36a05c",
+   "decision": "include",
+   "id": "D2",
+   "reason": "D2: empty points array read at index -1, then undefined dereferenced (crash)"
+  },
+  {
+   "commit": "41de65b8a",
+   "decision": "exclude",
+   "reason": "documentation"
+  }
+ ],
+ "tldraw_note": "40-candidate limit reached with 2 included bugs.",
+ "vite_replaced": {
+  "reason": "packages/vite/tsconfig.base.json at these commits sets neither strict nor strictNullChecks, so criterion 2 fails for the whole project; replaced by the first reserve project (colinhacks/zod) as the protocol requires. The 3 vite bugs below were found before this check and are NOT used.",
+  "examined_before_check": [
+   {
+    "commit": "6894f5cbc",
+    "decision": "exclude",
+    "reason": "unhandled watcher 'error' event; no null/undefined value used"
+   },
+   {
+    "commit": "428d8af81",
+    "decision": "exclude",
+    "reason": "logic error (CLI flag combination); mentions crash only"
+   },
+   {
+    "commit": "f8b38e316",
+    "decision": "include",
+    "id": "V1",
+    "reason": "globalThis.Buffer can be absent when Buffer.from is called"
+   },
+   {
+    "commit": "cccef55df",
+    "decision": "exclude",
+    "reason": "revert; null *byte* characters in strings, not a null value"
+   },
+   {
+    "commit": "2dafd3bb7",
+    "decision": "exclude",
+    "reason": "refactor; null byte characters"
+   },
+   {
+    "commit": "833fc302f",
+    "decision": "exclude",
+    "reason": "null byte characters in strings, not a null value"
+   },
+   {
+    "commit": "8b9f5cd9f",
+    "decision": "include",
+    "id": "V2",
+    "reason": "null-valued package.json export treated as present (wrong output)"
+   },
+   {
+    "commit": "2151f701d",
+    "decision": "exclude",
+    "reason": "documentation only"
+   },
+   {
+    "commit": "a075590c4",
+    "decision": "include",
+    "id": "V3",
+    "reason": "CallSite.getColumnNumber() null hidden by 'as number'"
+   }
+  ]
+ },
+ "zod": [
+  {
+   "commit": "4e12d593",
+   "decision": "exclude",
+   "reason": "code-generator logic for compiled parsers; not local (4 files, 198 lines)"
+  },
+  {
+   "commit": "81e63145",
+   "decision": "exclude",
+   "reason": "prototype-key lookup returning an inherited value; not a null value"
+  },
+  {
+   "commit": "c5ce5f60",
+   "decision": "exclude",
+   "reason": "code-generator logic"
+  },
+  {
+   "commit": "1e099241",
+   "decision": "exclude",
+   "reason": "JSON Schema output logic for nullable types"
+  },
+  {
+   "commit": "4fb18a3e",
+   "decision": "include",
+   "id": "Z1",
+   "reason": "Z1: out-of-range issue.values[1] (and sizing?.unit) printed as the literal text 'undefined' in error messages"
+  },
+  {
+   "commit": "6fd04774",
+   "decision": "include",
+   "id": "Z2",
+   "reason": "Z2: lazy value whose getter threw is later read as undefined instead of re-running (wrong output)"
+  },
+  {
+   "commit": "1bd44af5",
+   "decision": "exclude",
+   "reason": "performance (memoiser copying)"
+  },
+  {
+   "commit": "586813ac",
+   "decision": "exclude",
+   "reason": "closure/index logic in async tuples"
+  },
+  {
+   "commit": "9446b5cc",
+   "decision": "exclude",
+   "reason": "schema semantics of undefined outputs; not local (5 files)"
+  },
+  {
+   "commit": "0c483c58",
+   "decision": "exclude",
+   "reason": "feature, documentation, performance or refactor"
+  },
+  {
+   "commit": "213ee75d",
+   "decision": "exclude",
+   "reason": "feature, documentation, performance or refactor"
+  },
+  {
+   "commit": "abfb3897",
+   "decision": "exclude",
+   "reason": "feature, documentation, performance or refactor"
+  },
+  {
+   "commit": "84e416fb",
+   "decision": "exclude",
+   "reason": "walk calls a getter (side effect); no null value used as present"
+  },
+  {
+   "commit": "212b9417",
+   "decision": "include",
+   "id": "Z3",
+   "reason": "Z3: prototype getter reads this.safeParseAsync when called with no receiver (this undefined; crash)"
+  }
+ ],
+ "zod_note": "7ce3e77d, 7cfc0122 and 87ffeb0f were opened while reading ahead, after the quota was reached; not counted or used.",
+ "summary": {
+  "included": [
+   "T1",
+   "T2",
+   "T3",
+   "Q1",
+   "Q2",
+   "Q3",
+   "N1",
+   "N2",
+   "N3",
+   "D1",
+   "D2",
+   "Z1",
+   "Z2",
+   "Z3"
+  ],
+  "projects": {
+   "trpc": "trpc/trpc",
+   "query": "TanStack/query",
+   "nest": "nestjs/nest",
+   "tldraw": "tldraw/tldraw",
+   "zod": "colinhacks/zod"
+  }
+ }
+}

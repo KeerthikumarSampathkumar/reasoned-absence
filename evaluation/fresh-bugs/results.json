@@ -1,0 +1,368 @@
+[
+  {
+    "id": "D1",
+    "name": "D1-laser-session-gone",
+    "project": "tldraw",
+    "commit": "2cf23f0cd",
+    "title": "fix(tldraw): keep the laser tool from crashing when its scribble session times out mid-stroke (#10781)",
+    "absence_kind": "Own lookup of a released item that signals a miss by throwing",
+    "before_compiles_under_strict": true,
+    "ts_strict": false,
+    "ts_strictest": [],
+    "ts_eslint_strict": [],
+    "ra_strict_at_bug": [],
+    "ra_strictest_at_bug": [],
+    "ra_other_sites": [],
+    "before_other_eslint": 0,
+    "ra_migration_sites": 0,
+    "ra_rule3_only": false,
+    "lines_changed": 2
+  },
+  {
+    "id": "D2",
+    "name": "D2-interpolate-empty-points",
+    "project": "tldraw",
+    "commit": "6ba36a05c",
+    "title": "fix(tldraw): keep draw and highlight interpolation from throwing when one side has no points (#10771)",
+    "absence_kind": "Built-in array lookup out of range",
+    "before_compiles_under_strict": true,
+    "ts_strict": false,
+    "ts_strictest": [
+      {
+        "file": "cases/D2-interpolate-empty-points/before.ts",
+        "line": 27,
+        "code": "TS2345",
+        "message": "Argument of type 'VecModel | undefined' is not assignable to parameter of type 'VecModel'."
+      },
+      {
+        "file": "cases/D2-interpolate-empty-points/before.ts",
+        "line": 28,
+        "code": "TS2345",
+        "message": "Argument of type 'VecModel | undefined' is not assignable to parameter of type 'VecModel'."
+      }
+    ],
+    "ts_eslint_strict": [],
+    "ra_strict_at_bug": [],
+    "ra_strictest_at_bug": [
+      {
+        "file": "cases/D2-interpolate-empty-points/ra.ts",
+        "line": 29,
+        "code": "TS2345",
+        "message": "Argument of type 'VecModel | undefined' is not assignable to parameter of type 'VecModel'."
+      },
+      {
+        "file": "cases/D2-interpolate-empty-points/ra.ts",
+        "line": 30,
+        "code": "TS2345",
+        "message": "Argument of type 'VecModel | undefined' is not assignable to parameter of type 'VecModel'."
+      }
+    ],
+    "ra_other_sites": [],
+    "before_other_eslint": 1,
+    "ra_migration_sites": 0,
+    "ra_rule3_only": false,
+    "lines_changed": 2
+  },
+  {
+    "id": "N1",
+    "name": "N1-controller-host-undefined",
+    "project": "nestjs",
+    "commit": "c214393ad",
+    "title": "fix(core): reject controller hosts that are not strings or regexps",
+    "absence_kind": "Missing element inside configuration read from decorator metadata (outside data)",
+    "before_compiles_under_strict": true,
+    "ts_strict": false,
+    "ts_strictest": [],
+    "ts_eslint_strict": [],
+    "ra_strict_at_bug": [],
+    "ra_strictest_at_bug": [],
+    "ra_other_sites": [],
+    "before_other_eslint": 6,
+    "ra_migration_sites": 0,
+    "ra_rule3_only": true,
+    "lines_changed": 8
+  },
+  {
+    "id": "N2",
+    "name": "N2-csp-directive-undefined",
+    "project": "nestjs",
+    "commit": "c6c33f9b6",
+    "title": "fix(core): keep the default of a csp directive set to undefined",
+    "absence_kind": "undefined ('not given') conflated with null ('remove') in user configuration",
+    "before_compiles_under_strict": true,
+    "ts_strict": false,
+    "ts_strictest": [],
+    "ts_eslint_strict": [],
+    "ra_strict_at_bug": [
+      {
+        "file": "cases/N2-csp-directive-undefined/ra.ts",
+        "line": 56,
+        "code": "reasoned-absence/no-presence-check-on-absent",
+        "message": "This value may be absent, and comparing with null never detects an Absent. Use isAbsent(x)."
+      },
+      {
+        "file": "cases/N2-csp-directive-undefined/ra.ts",
+        "line": 56,
+        "code": "reasoned-absence/no-presence-check-on-absent",
+        "message": "This value may be absent, and comparing with undefined never detects an Absent. Use isAbsent(x)."
+      }
+    ],
+    "ra_strictest_at_bug": [],
+    "ra_other_sites": [],
+    "before_other_eslint": 1,
+    "ra_migration_sites": 0,
+    "ra_rule3_only": false,
+    "lines_changed": 6
+  },
+  {
+    "id": "N3",
+    "name": "N3-file-type-missing",
+    "project": "nestjs",
+    "commit": "9ac0f1d40",
+    "title": "fix(common): reject files when the file type validator has no type",
+    "absence_kind": "Required option that is missing at run time although its type says it is always present",
+    "before_compiles_under_strict": true,
+    "ts_strict": false,
+    "ts_strictest": [],
+    "ts_eslint_strict": [],
+    "ra_strict_at_bug": [],
+    "ra_strictest_at_bug": [],
+    "ra_other_sites": [],
+    "before_other_eslint": 0,
+    "ra_migration_sites": 0,
+    "ra_rule3_only": false,
+    "lines_changed": 2
+  },
+  {
+    "id": "Q1",
+    "name": "Q1-mutation-prev-options",
+    "project": "tanstack-query",
+    "commit": "331f45a2d",
+    "title": "fix(query-core): skip observerOptionsUpdated on MutationObserver construction (#12743)",
+    "absence_kind": "Not-yet-set value (previous options) compared as if present",
+    "before_compiles_under_strict": true,
+    "ts_strict": false,
+    "ts_strictest": [],
+    "ts_eslint_strict": [],
+    "ra_strict_at_bug": [
+      {
+        "file": "cases/Q1-mutation-prev-options/ra.ts",
+        "line": 44,
+        "code": "TS2345",
+        "message": "Argument of type 'MutationObserverOptions | undefined' is not assignable to parameter of type 'Absent<\"NotApplicable\"> | Record<string, any>'."
+      }
+    ],
+    "ra_strictest_at_bug": [
+      {
+        "file": "cases/Q1-mutation-prev-options/ra.ts",
+        "line": 44,
+        "code": "TS2345",
+        "message": "Argument of type 'MutationObserverOptions | undefined' is not assignable to parameter of type 'Absent<\"NotApplicable\"> | Record<string, any>'."
+      }
+    ],
+    "ra_other_sites": [],
+    "before_other_eslint": 2,
+    "ra_migration_sites": 1,
+    "ra_rule3_only": false,
+    "lines_changed": 8
+  },
+  {
+    "id": "Q2",
+    "name": "Q2-placeholder-select-undefined",
+    "project": "tanstack-query",
+    "commit": "6b849cff2",
+    "title": "fix(query-core): keep a placeholder that select maps to undefined (#12575)",
+    "absence_kind": "undefined used both as a real value and as 'missing'",
+    "before_compiles_under_strict": true,
+    "ts_strict": false,
+    "ts_strictest": [],
+    "ts_eslint_strict": [],
+    "ra_strict_at_bug": [
+      {
+        "file": "cases/Q2-placeholder-select-undefined/ra.ts",
+        "line": 51,
+        "code": "reasoned-absence/no-presence-check-on-absent",
+        "message": "This value may be absent, and comparing with undefined never detects an Absent. Use isAbsent(x)."
+      }
+    ],
+    "ra_strictest_at_bug": [],
+    "ra_other_sites": [
+      {
+        "file": "cases/Q2-placeholder-select-undefined/ra.ts",
+        "line": 31,
+        "code": "reasoned-absence/no-presence-check-on-absent",
+        "message": "This value may be absent, and comparing with undefined never detects an Absent. Use isAbsent(x)."
+      },
+      {
+        "file": "cases/Q2-placeholder-select-undefined/ra.ts",
+        "line": 31,
+        "code": "reasoned-absence/no-presence-check-on-absent",
+        "message": "This value may be absent, and comparing with undefined never detects an Absent. Use isAbsent(x)."
+      },
+      {
+        "file": "cases/Q2-placeholder-select-undefined/ra.ts",
+        "line": 53,
+        "code": "reasoned-absence/no-absent-cast",
+        "message": "This cast hides that the value may be absent (Absent<\"NotApplicable\"> | Absent<\"Pending\"> | (TData & ({} | null))). Handle the absence first with match, isPresent or a policy's use(), then the cast is not needed."
+      }
+    ],
+    "before_other_eslint": 1,
+    "ra_migration_sites": 1,
+    "ra_rule3_only": false,
+    "lines_changed": 17
+  },
+  {
+    "id": "Q3",
+    "name": "Q3-shallow-equal-missing-key",
+    "project": "tanstack-query",
+    "commit": "86e79571f",
+    "title": "fix(query-core): shallowEqualObjects ignores key-set differences when counts match (#10777)",
+    "absence_kind": "Missing property read as undefined (built-in lookup)",
+    "before_compiles_under_strict": true,
+    "ts_strict": false,
+    "ts_strictest": [],
+    "ts_eslint_strict": [],
+    "ra_strict_at_bug": [],
+    "ra_strictest_at_bug": [],
+    "ra_other_sites": [],
+    "before_other_eslint": 1,
+    "ra_migration_sites": 1,
+    "ra_rule3_only": false,
+    "lines_changed": 8
+  },
+  {
+    "id": "T1",
+    "name": "T1-headers-undefined",
+    "project": "trpc",
+    "commit": "04cf0abc3",
+    "title": "fix(client): leave out headers whose value is undefined (#8262)",
+    "absence_kind": "Own optional data passed on to a platform API",
+    "before_compiles_under_strict": true,
+    "ts_strict": false,
+    "ts_strictest": [],
+    "ts_eslint_strict": [],
+    "ra_strict_at_bug": [],
+    "ra_strictest_at_bug": [],
+    "ra_other_sites": [],
+    "before_other_eslint": 0,
+    "ra_migration_sites": 0,
+    "ra_rule3_only": false,
+    "lines_changed": 6
+  },
+  {
+    "id": "T2",
+    "name": "T2-ws-last-event-id",
+    "project": "trpc",
+    "commit": "5708c6f42",
+    "title": "fix(client): keep wsLink's lastEventId at an event without an id (#8199)",
+    "absence_kind": "Optional field of incoming data copied over a tracked value",
+    "before_compiles_under_strict": true,
+    "ts_strict": false,
+    "ts_strictest": [
+      {
+        "file": "cases/T2-ws-last-event-id/before.ts",
+        "line": 44,
+        "code": "TS2412",
+        "message": "Type 'string | undefined' is not assignable to type 'string' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the type of the target."
+      }
+    ],
+    "ts_eslint_strict": [],
+    "ra_strict_at_bug": [],
+    "ra_strictest_at_bug": [],
+    "ra_other_sites": [],
+    "before_other_eslint": 0,
+    "ra_migration_sites": 0,
+    "ra_rule3_only": false,
+    "lines_changed": 8
+  },
+  {
+    "id": "T3",
+    "name": "T3-sse-stringify-undefined",
+    "project": "trpc",
+    "commit": "8edb20ac7",
+    "title": "fix(server): encode `undefined` subscription values in SSE stream (#8146)",
+    "absence_kind": "Platform API typed as never undefined (outside data)",
+    "before_compiles_under_strict": true,
+    "ts_strict": false,
+    "ts_strictest": [],
+    "ts_eslint_strict": [],
+    "ra_strict_at_bug": [],
+    "ra_strictest_at_bug": [],
+    "ra_other_sites": [],
+    "before_other_eslint": 2,
+    "ra_migration_sites": 0,
+    "ra_rule3_only": true,
+    "lines_changed": 6
+  },
+  {
+    "id": "Z1",
+    "name": "Z1-locale-undefined-text",
+    "project": "zod",
+    "commit": "4fb18a3e",
+    "title": "fix(locales): remove literal \"undefined\" from lt and hy messages (#6755)",
+    "absence_kind": "Out-of-range index (built-in) and a missed own lookup, both interpolated into text",
+    "before_compiles_under_strict": true,
+    "ts_strict": false,
+    "ts_strictest": [],
+    "ts_eslint_strict": [
+      {
+        "file": "cases/Z1-locale-undefined-text/before.ts",
+        "line": 58,
+        "code": "@typescript-eslint/restrict-template-expressions",
+        "message": "Invalid type \"string | undefined\" of template literal expression."
+      }
+    ],
+    "ra_strict_at_bug": [],
+    "ra_strictest_at_bug": [],
+    "ra_other_sites": [],
+    "before_other_eslint": 1,
+    "ra_migration_sites": 2,
+    "ra_rule3_only": false,
+    "lines_changed": 12
+  },
+  {
+    "id": "Z2",
+    "name": "Z2-lazy-getter-threw",
+    "project": "zod",
+    "commit": "6fd04774",
+    "title": "fix(v4): re-run a z.lazy getter that threw instead of answering undefined (#6688) (#6740)",
+    "absence_kind": "Value never computed (failed) later read as present through a cast",
+    "before_compiles_under_strict": true,
+    "ts_strict": false,
+    "ts_strictest": [],
+    "ts_eslint_strict": [],
+    "ra_strict_at_bug": [],
+    "ra_strictest_at_bug": [],
+    "ra_other_sites": [],
+    "before_other_eslint": 0,
+    "ra_migration_sites": 0,
+    "ra_rule3_only": false,
+    "lines_changed": 3
+  },
+  {
+    "id": "Z3",
+    "name": "Z3-getter-no-receiver",
+    "project": "zod",
+    "commit": "212b9417",
+    "title": "fix(v4): let a prototype method getter answer a bare call so vi.spyOn works (#6488)",
+    "absence_kind": "`this` missing because outside code called a getter without a receiver",
+    "before_compiles_under_strict": true,
+    "ts_strict": false,
+    "ts_strictest": [],
+    "ts_eslint_strict": [
+      {
+        "file": "cases/Z3-getter-no-receiver/before.ts",
+        "line": 16,
+        "code": "@typescript-eslint/unbound-method",
+        "message": "A method that is not declared with `this: void` may cause unintentional scoping of `this` when separated from its object.\nConsider using an arrow function or explicitly `.bind()`ing the method to avoid calling the method with an unintended `this` value. \nIf a function does not access `this`, it can be annotated with `this: void`."
+      }
+    ],
+    "ra_strict_at_bug": [],
+    "ra_strictest_at_bug": [],
+    "ra_other_sites": [],
+    "before_other_eslint": 2,
+    "ra_migration_sites": 0,
+    "ra_rule3_only": false,
+    "lines_changed": 3
+  }
+]
