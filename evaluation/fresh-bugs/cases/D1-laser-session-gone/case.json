@@ -1,0 +1,9 @@
+{
+  "id": "D1",
+  "project": "tldraw",
+  "commit": "2cf23f0cd",
+  "url": "https://github.com/tldraw/tldraw/commit/2cf23f0cd",
+  "title": "fix(tldraw): keep the laser tool from crashing when its scribble session times out mid-stroke (#10781)",
+  "what_went_wrong": "The laser's scribble session timed out and was removed while the pointer was still down; adding the next point looked the session up by id and threw 'Session <id> not found'.",
+  "absence_kind": "Own lookup of a released item that signals a miss by throwing"
+}
