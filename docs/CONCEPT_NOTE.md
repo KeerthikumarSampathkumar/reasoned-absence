@@ -113,7 +113,7 @@ Error messages become causes rather than symptoms. For a configuration value nev
 
 One boundary policy also cut code at the point of use: the same profile page took 17 statements and 3 inline checks with a check at every use, and 9 statements with no inline checks using a 3-rule policy.
 
-Testing found and fixed two real flaws in the checker: malformed statements crashed it, and a hostile program with thousands of variables made it run for over 10 minutes. It now rejects malformed input and enforces implementation limits, refusing that program in 0.019 seconds.
+Testing found and fixed two real flaws in the checker: malformed statements crashed it, and a hostile program with thousands of variables made it run for over 10 minutes. It now rejects malformed input and enforces implementation limits, refusing that program in 0.019 seconds. Writing the [formal core](FORMAL_CORE.md) later found three more flaws, all soundness bugs, in which an accepted program could reach an unhandled absence: loop analysis stopped after 25 passes even when unsettled; code after a field's phase could write it as Pending again; and Pending fields in nested or returned objects escaped the phase check. The randomised test never produced these programs. All three are fixed, with regression tests; the TypeScript library is not affected.
 
 ## TypeScript library
 
@@ -174,7 +174,7 @@ The results show the design works on generated programs and on a small set of re
 - **Not independently checked.** One person (with AI assistance) chose the real bugs, wrote the conversion rules, converted the code and reviewed the results. The second study fixed its rules in advance and converted each bug before marking where the bug was, but the converter still knew each fix's description. An independent conversion is needed before these numbers are relied on.
 - **Small real-bug samples.** 27 bugs from 8 projects show patterns, not rates.
 - **Extracted code.** Each real bug was checked as an extracted function with its types, not inside the full project build.
-- **Evidence, not proof.** Randomised testing cannot rule out cases the generator never produced; a formal soundness proof is needed.
+- **Evidence, not proof.** Randomised testing cannot rule out cases the generator never produced, as the three soundness bugs found while writing the formal core showed. The formal core (definitions, soundness theorem and proof sketch) is written; a machine-checked proof is still needed.
 - **What types cannot see.** A wrong type in a project's own code, values typed `any`, and missing fields inside incoming data are beyond Reasoned Absence, as they are beyond other type-based tools. Incoming data needs schema validation.
 - **Adapter convention.** Values from outside the program must go through the adapter. The lint rule enforces this for listed modules and globals, but not for values handed in other ways.
 - **`any` hides absence.** A value typed `any`, or an Absent stored in an `unknown` field, raises no error; in version 0.4 the adapter itself returns `any` for `any` input.
