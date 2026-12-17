@@ -1,0 +1,374 @@
+[
+ {
+  "case": "K01",
+  "original": "N1-controller-host-undefined",
+  "compiles_before": true,
+  "marker_placed": true,
+  "ra_caught": false,
+  "ra_caught_how": [],
+  "discipline_only": true,
+  "check_by_hand": [],
+  "ra_other_sites": 0,
+  "migration_sites": 0,
+  "lines_changed": 8
+ },
+ {
+  "case": "K02",
+  "original": "T1-headers-undefined",
+  "compiles_before": true,
+  "marker_placed": true,
+  "ra_caught": false,
+  "ra_caught_how": [],
+  "discipline_only": false,
+  "check_by_hand": [],
+  "ra_other_sites": 0,
+  "migration_sites": 0,
+  "lines_changed": 6
+ },
+ {
+  "case": "K03",
+  "original": "N2-csp-directive-undefined",
+  "compiles_before": true,
+  "marker_placed": true,
+  "ra_caught": true,
+  "ra_caught_how": [
+   "reasoned-absence/no-presence-check-on-absent"
+  ],
+  "discipline_only": false,
+  "check_by_hand": [],
+  "ra_other_sites": 0,
+  "migration_sites": 0,
+  "lines_changed": 6
+ },
+ {
+  "case": "K04",
+  "original": "D1-laser-session-gone",
+  "compiles_before": true,
+  "marker_placed": true,
+  "ra_caught": false,
+  "ra_caught_how": [],
+  "discipline_only": false,
+  "check_by_hand": [],
+  "ra_other_sites": 0,
+  "migration_sites": 0,
+  "lines_changed": 2
+ },
+ {
+  "case": "K05",
+  "original": "E1-wysiwyg-updated-element",
+  "compiles_before": true,
+  "marker_placed": true,
+  "ra_caught": false,
+  "ra_caught_how": [],
+  "discipline_only": false,
+  "check_by_hand": [
+   "reasoned-absence/no-absent-cast on line 30"
+  ],
+  "ra_other_sites": 1,
+  "migration_sites": 2,
+  "lines_changed": 17
+ },
+ {
+  "case": "K06",
+  "original": "Q3-shallow-equal-missing-key",
+  "compiles_before": true,
+  "marker_placed": true,
+  "ra_caught": false,
+  "ra_caught_how": [],
+  "discipline_only": false,
+  "check_by_hand": [],
+  "ra_other_sites": 0,
+  "migration_sites": 1,
+  "lines_changed": 8
+ },
+ {
+  "case": "K07",
+  "original": "D2-interpolate-empty-points",
+  "compiles_before": true,
+  "marker_placed": true,
+  "ra_caught": false,
+  "ra_caught_how": [],
+  "discipline_only": false,
+  "check_by_hand": [],
+  "ra_other_sites": 0,
+  "migration_sites": 0,
+  "lines_changed": 2
+ },
+ {
+  "case": "K08",
+  "original": "E4-colorpicker-queryselector",
+  "compiles_before": true,
+  "marker_placed": true,
+  "ra_caught": false,
+  "ra_caught_how": [],
+  "discipline_only": false,
+  "check_by_hand": [],
+  "ra_other_sites": 0,
+  "migration_sites": 0,
+  "lines_changed": 3
+ },
+ {
+  "case": "K09",
+  "original": "N3-file-type-missing",
+  "compiles_before": true,
+  "marker_placed": true,
+  "ra_caught": false,
+  "ra_caught_how": [],
+  "discipline_only": false,
+  "check_by_hand": [],
+  "ra_other_sites": 0,
+  "migration_sites": 0,
+  "lines_changed": 2
+ },
+ {
+  "case": "K10",
+  "original": "E5-drop-no-file",
+  "compiles_before": true,
+  "marker_placed": true,
+  "ra_caught": false,
+  "ra_caught_how": [],
+  "discipline_only": false,
+  "check_by_hand": [],
+  "ra_other_sites": 0,
+  "migration_sites": 0,
+  "lines_changed": 3
+ },
+ {
+  "case": "K11",
+  "original": "M1-erbox-domid",
+  "compiles_before": true,
+  "marker_placed": true,
+  "ra_caught": true,
+  "ra_caught_how": [
+   "reasoned-absence/no-absent-in-string"
+  ],
+  "discipline_only": false,
+  "check_by_hand": [],
+  "ra_other_sites": 0,
+  "migration_sites": 0,
+  "lines_changed": 8
+ },
+ {
+  "case": "K12",
+  "original": "H3-serve-static-empty",
+  "compiles_before": true,
+  "marker_placed": true,
+  "ra_caught": true,
+  "ra_caught_how": [
+   "migration at bug line"
+  ],
+  "discipline_only": false,
+  "check_by_hand": [],
+  "ra_other_sites": 0,
+  "migration_sites": 1,
+  "lines_changed": 9
+ },
+ {
+  "case": "K13",
+  "original": "H1-bun-requestip",
+  "compiles_before": true,
+  "marker_placed": true,
+  "ra_caught": true,
+  "ra_caught_how": [
+   "TS2339"
+  ],
+  "discipline_only": true,
+  "check_by_hand": [],
+  "ra_other_sites": 0,
+  "migration_sites": 1,
+  "lines_changed": 16
+ },
+ {
+  "case": "K14",
+  "original": "H2-client-undefined-cookie",
+  "compiles_before": true,
+  "marker_placed": true,
+  "ra_caught": false,
+  "ra_caught_how": [],
+  "discipline_only": false,
+  "check_by_hand": [],
+  "ra_other_sites": 0,
+  "migration_sites": 0,
+  "lines_changed": 4
+ },
+ {
+  "case": "K15",
+  "original": "Q2-placeholder-select-undefined",
+  "compiles_before": true,
+  "marker_placed": true,
+  "ra_caught": true,
+  "ra_caught_how": [
+   "reasoned-absence/no-presence-check-on-absent"
+  ],
+  "discipline_only": false,
+  "check_by_hand": [],
+  "ra_other_sites": 3,
+  "migration_sites": 1,
+  "lines_changed": 17
+ },
+ {
+  "case": "K16",
+  "original": "Z3-getter-no-receiver",
+  "compiles_before": true,
+  "marker_placed": true,
+  "ra_caught": false,
+  "ra_caught_how": [],
+  "discipline_only": false,
+  "check_by_hand": [],
+  "ra_other_sites": 0,
+  "migration_sites": 0,
+  "lines_changed": 3
+ },
+ {
+  "case": "K17",
+  "original": "Z2-lazy-getter-threw",
+  "compiles_before": true,
+  "marker_placed": true,
+  "ra_caught": false,
+  "ra_caught_how": [],
+  "discipline_only": false,
+  "check_by_hand": [],
+  "ra_other_sites": 0,
+  "migration_sites": 0,
+  "lines_changed": 3
+ },
+ {
+  "case": "K18",
+  "original": "Z1-locale-undefined-text",
+  "compiles_before": true,
+  "marker_placed": true,
+  "ra_caught": true,
+  "ra_caught_how": [
+   "migration at bug line"
+  ],
+  "discipline_only": false,
+  "check_by_hand": [],
+  "ra_other_sites": 0,
+  "migration_sites": 2,
+  "lines_changed": 12
+ },
+ {
+  "case": "K19",
+  "original": "T2-ws-last-event-id",
+  "compiles_before": true,
+  "marker_placed": true,
+  "ra_caught": false,
+  "ra_caught_how": [],
+  "discipline_only": false,
+  "check_by_hand": [],
+  "ra_other_sites": 0,
+  "migration_sites": 0,
+  "lines_changed": 8
+ },
+ {
+  "case": "K20",
+  "original": "E6-navigator-useragent",
+  "compiles_before": true,
+  "marker_placed": true,
+  "ra_caught": true,
+  "ra_caught_how": [
+   "TS2339"
+  ],
+  "discipline_only": true,
+  "check_by_hand": [],
+  "ra_other_sites": 2,
+  "migration_sites": 0,
+  "lines_changed": 16
+ },
+ {
+  "case": "K21",
+  "original": "T3-sse-stringify-undefined",
+  "compiles_before": true,
+  "marker_placed": true,
+  "ra_caught": false,
+  "ra_caught_how": [],
+  "discipline_only": true,
+  "check_by_hand": [],
+  "ra_other_sites": 0,
+  "migration_sites": 0,
+  "lines_changed": 6
+ },
+ {
+  "case": "K22",
+  "original": "H4-alb-request-context",
+  "compiles_before": true,
+  "marker_placed": true,
+  "ra_caught": false,
+  "ra_caught_how": [],
+  "discipline_only": false,
+  "check_by_hand": [],
+  "ra_other_sites": 0,
+  "migration_sites": 0,
+  "lines_changed": 11
+ },
+ {
+  "case": "K23",
+  "original": "E2-resize-bound-text",
+  "compiles_before": true,
+  "marker_placed": true,
+  "ra_caught": true,
+  "ra_caught_how": [
+   "TS2339",
+   "TS2345"
+  ],
+  "discipline_only": false,
+  "check_by_hand": [],
+  "ra_other_sites": 1,
+  "migration_sites": 2,
+  "lines_changed": 21
+ },
+ {
+  "case": "K24",
+  "original": "M2-elk-nodedb",
+  "compiles_before": true,
+  "marker_placed": true,
+  "ra_caught": false,
+  "ra_caught_how": [],
+  "discipline_only": false,
+  "check_by_hand": [],
+  "ra_other_sites": 0,
+  "migration_sites": 0,
+  "lines_changed": 4
+ },
+ {
+  "case": "K25",
+  "original": "H5-lambda-edge-records",
+  "compiles_before": true,
+  "marker_placed": true,
+  "ra_caught": false,
+  "ra_caught_how": [],
+  "discipline_only": false,
+  "check_by_hand": [],
+  "ra_other_sites": 0,
+  "migration_sites": 0,
+  "lines_changed": 8
+ },
+ {
+  "case": "K26",
+  "original": "Q1-mutation-prev-options",
+  "compiles_before": true,
+  "marker_placed": true,
+  "ra_caught": true,
+  "ra_caught_how": [
+   "TS2345"
+  ],
+  "discipline_only": false,
+  "check_by_hand": [],
+  "ra_other_sites": 0,
+  "migration_sites": 1,
+  "lines_changed": 8
+ },
+ {
+  "case": "K27",
+  "original": "E3-linear-point-index",
+  "compiles_before": true,
+  "marker_placed": true,
+  "ra_caught": false,
+  "ra_caught_how": [],
+  "discipline_only": false,
+  "check_by_hand": [],
+  "ra_other_sites": 0,
+  "migration_sites": 0,
+  "lines_changed": 3
+ }
+]
