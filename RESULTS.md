@@ -85,6 +85,32 @@ distinct variables and a branch after each one made verification quadratic and r
 10 minutes; the verifier now copies state only at branches and enforces implementation
 limits, as WebAssembly validators do.
 
+**Three more flaws, all soundness bugs, were found later by writing the formal core**
+(December 2026; see `docs/FORMAL_CORE.md`). In each case an accepted program could reach an
+unhandled absence:
+
+1. **Loops.** The checker analysed a `while_present` loop for at most 25 passes and then accepted
+   the program even if the analysis had not settled. An absence moving one variable further on
+   each pass, through a chain of more than 25 copies, was missed. The checker now rejects a loop
+   whose analysis does not settle within 64 passes.
+2. **Writing a Pending field after its phase.** Past the phase that sets a Pending field, the
+   checker treats the field as present, but it still allowed code to write `absent(Pending)`
+   into it. It now rejects that write.
+3. **Pending fields reached other ways.** The runtime's phase-boundary check looked only at the
+   direct fields of a phased function's arguments, so a Pending field inside a nested object, or
+   in an object returned by a call, was never checked. The runtime now also checks the field when
+   it is read in a later phase, which turns a missing value into an explained stop.
+
+The randomised test above never generated these programs, so its result (0 unhandled absences
+in 81,312 runs) is an accurate record of that test. The conclusion that accepted programs never
+reach an unhandled absence, however, did not hold for them. `tests/loop_fixpoint_test.py` and
+`tests/phase_soundness_test.py` are the regression tests, and both run in CI. Re-running the
+example programs, the security tests and the 50,000 random programs after the fixes gave the same
+results apart from timings. The TypeScript library is not affected. TypeScript does its own loop
+analysis (bug 1), and the library's `Lifecycle.get` already checks a Pending field each time it
+is read, turning a missing value into an explained error (bugs 2 and 3). The prototype now
+follows the same design.
+
 ## 5. Limitations
 
 - This is a model language, not Java, Python or C#. The results show the design is

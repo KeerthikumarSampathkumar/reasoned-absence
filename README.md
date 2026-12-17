@@ -51,9 +51,10 @@ Instead of `NullPointerException at handle:1: 'c' is null`, you get
 | `ra/policy.py` | Boundary policy validation (policies are data, never code) |
 | `ra/cert.py` | Untrusted certificates and threshold-signed checker releases |
 | `examples/corpus.py` | 19 example programs and 72 scenarios |
-| `tests/` | Corpus run, randomised soundness test, security tests |
+| `tests/` | Corpus run, randomised soundness test, security tests, soundness regression tests |
 | `results/` | JSON output of the last run |
 | `docs/CONCEPT_NOTE.md` | Concept note |
+| `docs/FORMAL_CORE.md` | Formal core: type rules, semantics, soundness theorem and proof sketch, and the bugs writing it found |
 | `evaluation/real-bugs/` | Phase 3: 13 real bugs, method, results |
 | `evaluation/fresh-bugs/` | Pre-registered study of version 0.4 on 14 fresh bugs: protocol, candidate log, results |
 | `evaluation/replication/` | Blind replication kit for both bug studies, and the script that scores a returned kit |
