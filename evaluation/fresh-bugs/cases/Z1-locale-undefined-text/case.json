@@ -1,0 +1,9 @@
+{
+  "id": "Z1",
+  "project": "zod",
+  "commit": "4fb18a3e",
+  "url": "https://github.com/colinhacks/zod/commit/4fb18a3e",
+  "title": "fix(locales): remove literal \"undefined\" from lt and hy messages (#6755)",
+  "what_went_wrong": "Two locale messages printed the literal text 'undefined': hy read issue.values[1] when there is only one value, and lt appended sizing?.unit when the origin has no sizing entry.",
+  "absence_kind": "Out-of-range index (built-in) and a missed own lookup, both interpolated into text"
+}
