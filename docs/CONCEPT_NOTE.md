@@ -4,7 +4,7 @@
 Independent Researcher, Chengalpattu, India · <deter07@gmail.com>
 ORCID: [0009-0005-5615-015X](https://orcid.org/0009-0005-5615-015X)
 
-Version 0.3 · 17 December 2026 · DOI: [10.5281/zenodo.25051098](https://doi.org/10.5281/zenodo.25051098) (version 0.1: [10.5281/zenodo.25045019](https://doi.org/10.5281/zenodo.25045019))
+Version 0.3 · 17 December 2026 · DOI (all versions): [10.5281/zenodo.25045018](https://doi.org/10.5281/zenodo.25045018)
 
 Code and data: this repository · TypeScript library: [reasoned-absence on npm](https://www.npmjs.com/package/reasoned-absence) · PDF: [Reasoned-Absence-Concept-Note-v0.3.pdf](Reasoned-Absence-Concept-Note-v0.3.pdf)
 
