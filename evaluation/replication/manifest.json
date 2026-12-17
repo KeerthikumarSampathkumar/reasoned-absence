@@ -1,0 +1,32 @@
+{
+ "seed": 20261217,
+ "cases": {
+  "K01": "fresh-bugs/cases/N1-controller-host-undefined",
+  "K02": "fresh-bugs/cases/T1-headers-undefined",
+  "K03": "fresh-bugs/cases/N2-csp-directive-undefined",
+  "K04": "fresh-bugs/cases/D1-laser-session-gone",
+  "K05": "real-bugs/cases/E1-wysiwyg-updated-element",
+  "K06": "fresh-bugs/cases/Q3-shallow-equal-missing-key",
+  "K07": "fresh-bugs/cases/D2-interpolate-empty-points",
+  "K08": "real-bugs/cases/E4-colorpicker-queryselector",
+  "K09": "fresh-bugs/cases/N3-file-type-missing",
+  "K10": "real-bugs/cases/E5-drop-no-file",
+  "K11": "real-bugs/cases/M1-erbox-domid",
+  "K12": "real-bugs/cases/H3-serve-static-empty",
+  "K13": "real-bugs/cases/H1-bun-requestip",
+  "K14": "real-bugs/cases/H2-client-undefined-cookie",
+  "K15": "fresh-bugs/cases/Q2-placeholder-select-undefined",
+  "K16": "fresh-bugs/cases/Z3-getter-no-receiver",
+  "K17": "fresh-bugs/cases/Z2-lazy-getter-threw",
+  "K18": "fresh-bugs/cases/Z1-locale-undefined-text",
+  "K19": "fresh-bugs/cases/T2-ws-last-event-id",
+  "K20": "real-bugs/cases/E6-navigator-useragent",
+  "K21": "fresh-bugs/cases/T3-sse-stringify-undefined",
+  "K22": "real-bugs/cases/H4-alb-request-context",
+  "K23": "real-bugs/cases/E2-resize-bound-text",
+  "K24": "real-bugs/cases/M2-elk-nodedb",
+  "K25": "real-bugs/cases/H5-lambda-edge-records",
+  "K26": "fresh-bugs/cases/Q1-mutation-prev-options",
+  "K27": "real-bugs/cases/E3-linear-point-index"
+ }
+}
