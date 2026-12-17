@@ -115,6 +115,12 @@ export const X01 = (env: Env): string => {
   return match(fromNullable(raw, "untypedConfig.get"), { present: (v) => v, Unknown: (a) => a.message });
 };
 
+/** Extra (0.5): a value typed any, adapted with a type argument, keeps its possible absence. */
+export const X03 = (env: Env): string => {
+  const raw: any = env.uid === 3 ? undefined : "value"; // eslint-disable-line @typescript-eslint/no-explicit-any
+  return match(fromNullable<string>(raw, "untypedMetadata"), { present: (v) => v, Unknown: (a) => a.message });
+};
+
 export const ACCEPTED: Record<string, (env: Env) => unknown> = {
-  P02, P03, P05, P07, P08, P09, P12, P13, P18a, P18b, X01,
+  P02, P03, P05, P07, P08, P09, P12, P13, P18a, P18b, X01, X03,
 };

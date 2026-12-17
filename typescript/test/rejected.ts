@@ -6,7 +6,7 @@
  * '@ts-expect-error' directive", so this file is itself the test.
  * The functions are type-checked, never run.
  */
-import { isPresent, match, withPolicy } from "../src/index.js";
+import { fromNullable, isPresent, match, withPolicy, wrapUnchecked } from "../src/index.js";
 import {
   type Env,
   type Resource,
@@ -96,3 +96,19 @@ export const X02 = withPolicy(
   // @ts-expect-error  add a boundary policy for "Unavailable"
   (use, env: Env) => use(fetchProfile(env, env.uid)).name,
 );
+
+/** Extra (0.5): adapting a value typed any without saying what it is gives an unusable result. */
+export function X04(meta: any): string { // eslint-disable-line @typescript-eslint/no-explicit-any
+  const host = fromNullable(meta, "metadata");
+  // @ts-expect-error  the adapter was given a value typed any: pass a type argument
+  return host.toUpperCase();
+}
+
+/** Extra (0.5): the same through wrapUnchecked. */
+export function X05(lib: { get(key: string): any }): string { // eslint-disable-line @typescript-eslint/no-explicit-any
+  const get = wrapUnchecked(lib.get, "lib.get");
+  // @ts-expect-error  the adapter was given a value typed any: pass a type argument
+  const value: string = get("host");
+  return value;
+}
+

@@ -111,3 +111,36 @@ tester.run("no-unchecked-import (globals)", rule("no-unchecked-import"), {
     },
   ],
 });
+
+tester.run("no-absent-in-unknown", rule("no-absent-in-unknown"), {
+  valid: [
+    { name: "handled first", code: prelude + `const ev: { data: unknown } = { data: "" }; if (isPresent(domId)) ev.data = domId;` },
+    { name: "typed target keeps the absence", code: prelude + `let id: string | Absent<"Pending"> = domId; id = domId;` },
+    { name: "ordinary values into unknown", code: prelude + `const ev: { data: unknown } = { data: plain }; let u: unknown = 1; u = plain;` },
+    { name: "function arguments are not checked", code: prelude + `declare function log(v: unknown): void; log(domId);` },
+    { name: "untyped declaration infers the absence", code: prelude + `const x = domId;` },
+  ],
+  invalid: [
+    {
+      name: "T3: assignment to a field typed unknown",
+      code: prelude + `const chunk: { data: unknown } = { data: "" }; chunk.data = domId;`,
+      errors: [{ messageId: "intoUnknown", data: { type: "unknown" } }],
+    },
+    {
+      name: "typed variable declaration",
+      code: prelude + `const v: unknown = getElement("a");`,
+      errors: [{ messageId: "intoUnknown", data: { type: "unknown" } }],
+    },
+    {
+      name: "object literal property typed any",
+      code: prelude + `declare function send(e: { payload: any }): void; send({ payload: domId });`,
+      errors: [{ messageId: "intoUnknown", data: { type: "any" } }],
+    },
+    {
+      name: "plain assignment to a variable typed unknown",
+      code: prelude + `let u: unknown; u = getElement("b");`,
+      errors: [{ messageId: "intoUnknown", data: { type: "unknown" } }],
+    },
+  ],
+});
+
