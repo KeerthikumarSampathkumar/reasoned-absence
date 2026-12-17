@@ -1,0 +1,9 @@
+{
+  "id": "Z2",
+  "project": "zod",
+  "commit": "6fd04774",
+  "url": "https://github.com/colinhacks/zod/commit/6fd04774",
+  "title": "fix(v4): re-run a z.lazy getter that threw instead of answering undefined (#6688) (#6740)",
+  "what_went_wrong": "If the getter threw, the memo stayed in its 'evaluating' state, so every later read answered undefined (via `undefined as T[K]`) instead of re-running the getter.",
+  "absence_kind": "Value never computed (failed) later read as present through a cast"
+}
