@@ -57,8 +57,19 @@ Both concern a `__setState` message from the browser devtools whose `state` is m
 - **Line 458:** with the `store` option set, nothing checks for `state` at all, so
   `Object.keys(action.state)` throws on such a message.
 
-These are judgements about possible behaviour on malformed developer-tool input, not confirmed
-bugs, and nobody has been asked to fix them.
+These were classified as judgements about possible behaviour on malformed developer-tool input.
+
+**Update, 28 December 2026 (after the analysis): both reproduced.** With a fake Redux DevTools
+extension sending the messages, zustand at the pinned commit `6fd8b39` (also the head of `main`
+that day) behaves as classified:
+- `{"type":"__setState","state":null}` turns the store state into `null`;
+- with the `store` option set, `{"type":"__setState"}` throws `TypeError: Cannot convert undefined
+  or null to object`.
+
+The script and instructions are in [zustand-repro/](zustand-repro/). Both cases need a malformed
+message typed into the devtools, so they affect development only. **Reporting to zustand:** a
+draft issue has been prepared, and filing it is pending. This note will be updated with the
+link once it's filed. The classification above is unchanged by this update.
 
 ## Extra check (not part of the pre-registered analysis)
 
