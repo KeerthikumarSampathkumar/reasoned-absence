@@ -67,9 +67,27 @@ that day) behaves as classified:
   or null to object`.
 
 The script and instructions are in [zustand-repro/](zustand-repro/). Both cases need a malformed
-message typed into the devtools, so they affect development only. **Reporting to zustand:** a
-draft issue has been prepared, and filing it is pending. This note will be updated with the
-link once it's filed. The classification above is unchanged by this update.
+message typed into the devtools, so they affect development only.
+
+**Update, 28 December 2026: already known to the maintainers, and judged acceptable. Not filed.**
+Before filing, we searched zustand's tracker and found that:
+- the line-458 case had already been reported on 18 November 2026, in zustand's Discussions
+  (Bug report: "devtools throws on __setState without state when the store option is used");
+- a fix was proposed as pull request
+  [#3602](https://github.com/pmndrs/zustand/pull/3602);
+- in review, the maintainer suggested checking only `!('state' in action)` and wrote that
+  `{ state: null }` "will still throw, but wouldn't it be just reasonable?";
+- the pull request was closed without merging on 22 November 2026, when its author deleted the
+  branch.
+
+So the maintainer has considered `"state": null` from the devtools and treats it as acceptable
+for malformed development input. We did not file a new report. Our line-455 case (a silent
+replacement with `null` rather than a throw) is a variant of the same input, so it falls under
+the same judgement.
+
+For honesty: these two "real risks" are reproducible, but they are **not new**, and the project
+does not treat them as bugs worth fixing. The pre-registered classification above is unchanged,
+but it should be read with this context.
 
 ## Extra check (not part of the pre-registered analysis)
 
