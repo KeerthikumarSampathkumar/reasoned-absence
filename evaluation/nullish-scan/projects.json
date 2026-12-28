@@ -1,0 +1,85 @@
+{
+ "selected": "2026-12-28",
+ "projects": [
+  {
+   "repo": "sindresorhus/ky",
+   "commit": "1feef4d0774c3704a5bf1e36f3c9f4e10367b72a",
+   "commit_date": "2026-12-09",
+   "source": "source",
+   "files": 31,
+   "nonblank_lines": 4012
+  },
+  {
+   "repo": "unjs/ofetch",
+   "commit": "1dbc37fd1ceab832fc7c90cad81b1091c95ba563",
+   "commit_date": "2026-07-08",
+   "source": "src",
+   "files": 7,
+   "nonblank_lines": 686
+  },
+  {
+   "repo": "unjs/h3",
+   "commit": "238aa8ae9ec53ed0a70d37df9f0e525daaf62b1e",
+   "commit_date": "2026-12-18",
+   "source": "src",
+   "files": 93,
+   "nonblank_lines": 14055
+  },
+  {
+   "repo": "pmndrs/zustand",
+   "commit": "6fd8b3920fcfeab8d3b977db40e548ff66e5264b",
+   "commit_date": "2026-12-24",
+   "source": "src",
+   "files": 15,
+   "nonblank_lines": 1573
+  },
+  {
+   "repo": "immerjs/immer",
+   "commit": "06364d1444eb72619418154391762dc589c65890",
+   "commit_date": "2026-12-22",
+   "source": "src",
+   "files": 16,
+   "nonblank_lines": 3487
+  },
+  {
+   "repo": "supermacro/neverthrow",
+   "commit": "5ef3a018bda74fb960e44b68fc3672635ee8037d",
+   "commit_date": "2026-02-14",
+   "source": "src",
+   "files": 5,
+   "nonblank_lines": 1065
+  },
+  {
+   "repo": "gvergnaud/ts-pattern",
+   "commit": "05e20b6698228090ed3d86039db75a81eca2a673",
+   "commit_date": "2026-11-21",
+   "source": "src",
+   "files": 20,
+   "nonblank_lines": 3876
+  },
+  {
+   "repo": "flightcontrolhq/superjson",
+   "commit": "84d65e855e723f230d496e993611415d383ae9ab",
+   "commit_date": "2026-11-21",
+   "source": "src",
+   "files": 13,
+   "nonblank_lines": 1548
+  },
+  {
+   "repo": "remeda/remeda",
+   "commit": "800d4e823054b7ee999bc8b7c061f65b6be5805a",
+   "commit_date": "2026-12-06",
+   "source": "packages/remeda/src",
+   "files": 400,
+   "nonblank_lines": 41733
+  },
+  {
+   "repo": "sodiray/radash",
+   "commit": "4cab1900d08e0997abc4f17aec3cbfe18958d766",
+   "commit_date": "2025-06-17",
+   "source": "src",
+   "files": 10,
+   "nonblank_lines": 2253
+  }
+ ]
+}
