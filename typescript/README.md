@@ -200,6 +200,30 @@ export default [
 10:19  error  'navigator.userAgent' reads the unchecked global 'navigator' ...             no-unchecked-import
 ```
 
+### Nullish mode (experimental, 0.6.0)
+
+The type-aware rules above report only the library's own `Absent` type, so on code that hasn't
+adopted the library they report nothing. With the option `{ nullish: true }`, three of them also
+treat `null`, `undefined` and unions containing them as "may be absent". The types `any`,
+`unknown` and `void` don't count.
+
+```js
+rules: {
+  "reasoned-absence/no-absent-cast": ["error", { nullish: true }],
+  "reasoned-absence/no-absent-in-string": ["error", { nullish: true }],
+  "reasoned-absence/no-absent-in-unknown": ["error", { nullish: true }],
+}
+```
+
+- **Off by default.** It isn't part of either recommended config.
+- **No nullish mode for `no-presence-check-on-absent`.** On plain nullable values, `x ?? y` and
+  `if (!x)` are the right checks.
+- **Overlap with typescript-eslint:** `restrict-template-expressions`, `restrict-plus-operands`
+  and `no-unsafe-type-assertion` already report much of this. Treat nullish mode as an
+  experimental aid for finding where adopting Reasoned Absence would matter. A pre-registered
+  scan of ten projects measures what, if anything, it adds (`evaluation/nullish-scan` in the
+  repository).
+
 ## Recommended companions
 
 - **TypeScript's `noUncheckedIndexedAccess`.** Reasoned Absence does not change array indexing
@@ -240,7 +264,7 @@ export default [
 
 ```
 npm install
-npm test                     # 105 tests: examples, security, runtime scenarios, lint rules
+npm test                     # 134 tests: examples, security, runtime scenarios, lint rules
 npm run typecheck:tests      # the rejected examples must fail to compile where marked
 npm run fuzz                 # randomised soundness test (about a minute)
 ```

@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.6.0 (28 December 2026)
+
+- New opt-in **nullish mode**, `{ nullish: true }`, for `no-absent-cast`, `no-absent-in-string`
+  and `no-absent-in-unknown`. It also treats `null`, `undefined` and unions containing them as
+  "may be absent", so the rules can run on code that hasn't adopted the library. It is off by
+  default and not in the recommended configs. It is experimental: a pre-registered scan
+  (`evaluation/nullish-scan` in the repository) measures what it adds beyond typescript-eslint.
+- The 29 acceptance tests for the mode were published before the code, and are included
+  unchanged.
+
 ## 0.5.0 (17 December 2026)
 
 Fixes for the weakness found by the pre-registered fresh-bug study (see `evaluation/fresh-bugs`
