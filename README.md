@@ -57,6 +57,7 @@ Instead of `NullPointerException at handle:1: 'c' is null`, you get
 | `docs/FORMAL_CORE.md` | Formal core: type rules, semantics, soundness theorem and proof sketch, and the bugs writing it found |
 | `evaluation/real-bugs/` | Phase 3: 13 real bugs, method, results |
 | `evaluation/fresh-bugs/` | Pre-registered study of version 0.4 on 14 fresh bugs: protocol, candidate log, results |
+| `evaluation/nullish-scan/` | Pre-registered scan of 10 projects with 0.6.0's opt-in nullish mode: no added value beyond typescript-eslint |
 | `evaluation/replication/` | Blind replication kit for both bug studies, and the script that scores a returned kit |
 | `typescript/` | TypeScript library, its tests and randomised soundness test ([README](typescript/README.md)) |
 
@@ -82,15 +83,6 @@ The most useful feedback right now:
 3. Problems with the soundness argument or the security model.
 
 Please open an issue, or email the author. See [CONTRIBUTING.md](CONTRIBUTING.md).
-
-## Related projects
-
-The same method (a value carries the context it would otherwise hide, and a checker makes code
-handle it) applied to two other questions:
-
-- [Keyed Values](https://github.com/KeerthikumarSampathkumar/keyed-values): *what* does a cached
-  value depend on? ([DOI](https://doi.org/10.5281/zenodo.25232783))
-- [Reasoned Freshness](https://github.com/KeerthikumarSampathkumar/reasoned-freshness): *how old* is a value?
 
 ## Citing
 
