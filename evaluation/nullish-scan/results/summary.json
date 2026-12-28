@@ -1,0 +1,151 @@
+{
+ "tools": {
+  "reasoned-absence": "0.6.0",
+  "typescript": "5.9.3",
+  "eslint": "10.16.0",
+  "typescript-eslint": "8.75.0"
+ },
+ "projects": [
+  {
+   "project": "ky",
+   "files": 31,
+   "nonblank_lines": 4012,
+   "unresolved_imports": 1,
+   "alarms": {
+    "no-absent-cast": 1,
+    "no-absent-in-unknown": 2
+   },
+   "notices_dropped": 21,
+   "typescript_eslint_reports": 95
+  },
+  {
+   "project": "ofetch",
+   "files": 7,
+   "nonblank_lines": 686,
+   "unresolved_imports": 1,
+   "alarms": {
+    "no-absent-cast": 1
+   },
+   "notices_dropped": 5,
+   "typescript_eslint_reports": 61
+  },
+  {
+   "project": "h3",
+   "files": 93,
+   "nonblank_lines": 14055,
+   "unresolved_imports": 5,
+   "alarms": {
+    "no-absent-cast": 24,
+    "no-absent-in-unknown": 8,
+    "no-absent-in-string": 2
+   },
+   "notices_dropped": 12,
+   "typescript_eslint_reports": 711
+  },
+  {
+   "project": "zustand",
+   "files": 15,
+   "nonblank_lines": 1573,
+   "unresolved_imports": 1,
+   "alarms": {
+    "no-absent-in-unknown": 1,
+    "no-absent-cast": 11
+   },
+   "notices_dropped": 5,
+   "typescript_eslint_reports": 176
+  },
+  {
+   "project": "immer",
+   "files": 16,
+   "nonblank_lines": 3487,
+   "unresolved_imports": 0,
+   "alarms": {
+    "no-absent-in-unknown": 4,
+    "no-absent-cast": 6
+   },
+   "notices_dropped": 0,
+   "typescript_eslint_reports": 765
+  },
+  {
+   "project": "neverthrow",
+   "files": 5,
+   "nonblank_lines": 1065,
+   "unresolved_imports": 0,
+   "alarms": {},
+   "notices_dropped": 27,
+   "typescript_eslint_reports": 57
+  },
+  {
+   "project": "ts-pattern",
+   "files": 20,
+   "nonblank_lines": 3876,
+   "unresolved_imports": 0,
+   "alarms": {
+    "no-absent-in-string": 2
+   },
+   "notices_dropped": 0,
+   "typescript_eslint_reports": 343
+  },
+  {
+   "project": "superjson",
+   "files": 13,
+   "nonblank_lines": 1548,
+   "unresolved_imports": 0,
+   "alarms": {
+    "no-absent-in-unknown": 2
+   },
+   "notices_dropped": 2,
+   "typescript_eslint_reports": 232
+  },
+  {
+   "project": "remeda",
+   "files": 228,
+   "nonblank_lines": 18945,
+   "unresolved_imports": 67,
+   "alarms": {
+    "no-absent-in-unknown": 2
+   },
+   "notices_dropped": 114,
+   "typescript_eslint_reports": 134
+  },
+  {
+   "project": "radash",
+   "files": 10,
+   "nonblank_lines": 2253,
+   "unresolved_imports": 0,
+   "alarms": {
+    "no-absent-in-unknown": 3,
+    "no-absent-cast": 7
+   },
+   "notices_dropped": 0,
+   "typescript_eslint_reports": 368
+  }
+ ],
+ "rules": {
+  "no-absent-cast": {
+   "alarms": 50,
+   "per_1000_lines": 0.97,
+   "covered_any_rule": 33,
+   "covered_related_rules": 0,
+   "uncovered": 17,
+   "share_covered": 0.66
+  },
+  "no-absent-in-string": {
+   "alarms": 4,
+   "per_1000_lines": 0.08,
+   "covered_any_rule": 4,
+   "covered_related_rules": 4,
+   "uncovered": 0,
+   "share_covered": 1.0
+  },
+  "no-absent-in-unknown": {
+   "alarms": 22,
+   "per_1000_lines": 0.43,
+   "covered_any_rule": 7,
+   "covered_related_rules": 0,
+   "uncovered": 15,
+   "share_covered": 0.318
+  }
+ },
+ "total_nonblank_lines": 51500
+}

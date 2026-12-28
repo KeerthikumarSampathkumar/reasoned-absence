@@ -1,0 +1,302 @@
+[
+ {
+  "project": "ky",
+  "file": "source/core/constants.ts",
+  "line": 38,
+  "also_no_unsafe_type_assertion": true
+ },
+ {
+  "project": "ofetch",
+  "file": "src/fetch.ts",
+  "line": 98,
+  "also_no_unsafe_type_assertion": true
+ },
+ {
+  "project": "h3",
+  "file": "src/error.ts",
+  "line": 176,
+  "also_no_unsafe_type_assertion": true
+ },
+ {
+  "project": "h3",
+  "file": "src/error.ts",
+  "line": 177,
+  "also_no_unsafe_type_assertion": true
+ },
+ {
+  "project": "h3",
+  "file": "src/error.ts",
+  "line": 184,
+  "also_no_unsafe_type_assertion": true
+ },
+ {
+  "project": "h3",
+  "file": "src/error.ts",
+  "line": 185,
+  "also_no_unsafe_type_assertion": true
+ },
+ {
+  "project": "h3",
+  "file": "src/error.ts",
+  "line": 194,
+  "also_no_unsafe_type_assertion": true
+ },
+ {
+  "project": "h3",
+  "file": "src/error.ts",
+  "line": 195,
+  "also_no_unsafe_type_assertion": true
+ },
+ {
+  "project": "h3",
+  "file": "src/error.ts",
+  "line": 205,
+  "also_no_unsafe_type_assertion": true
+ },
+ {
+  "project": "h3",
+  "file": "src/error.ts",
+  "line": 209,
+  "also_no_unsafe_type_assertion": true
+ },
+ {
+  "project": "h3",
+  "file": "src/error.ts",
+  "line": 211,
+  "also_no_unsafe_type_assertion": true
+ },
+ {
+  "project": "h3",
+  "file": "src/error.ts",
+  "line": 212,
+  "also_no_unsafe_type_assertion": true
+ },
+ {
+  "project": "h3",
+  "file": "src/handler.ts",
+  "line": 274,
+  "also_no_unsafe_type_assertion": true
+ },
+ {
+  "project": "h3",
+  "file": "src/handler.ts",
+  "line": 275,
+  "also_no_unsafe_type_assertion": true
+ },
+ {
+  "project": "h3",
+  "file": "src/handler.ts",
+  "line": 277,
+  "also_no_unsafe_type_assertion": true
+ },
+ {
+  "project": "h3",
+  "file": "src/middleware.ts",
+  "line": 146,
+  "also_no_unsafe_type_assertion": true
+ },
+ {
+  "project": "h3",
+  "file": "src/middleware.ts",
+  "line": 147,
+  "also_no_unsafe_type_assertion": true
+ },
+ {
+  "project": "h3",
+  "file": "src/middleware.ts",
+  "line": 163,
+  "also_no_unsafe_type_assertion": true
+ },
+ {
+  "project": "h3",
+  "file": "src/middleware.ts",
+  "line": 163,
+  "also_no_unsafe_type_assertion": true
+ },
+ {
+  "project": "h3",
+  "file": "src/middleware.ts",
+  "line": 165,
+  "also_no_unsafe_type_assertion": true
+ },
+ {
+  "project": "h3",
+  "file": "src/middleware.ts",
+  "line": 168,
+  "also_no_unsafe_type_assertion": true
+ },
+ {
+  "project": "h3",
+  "file": "src/middleware.ts",
+  "line": 192,
+  "also_no_unsafe_type_assertion": true
+ },
+ {
+  "project": "h3",
+  "file": "src/rules/compiler/codegen.ts",
+  "line": 161,
+  "also_no_unsafe_type_assertion": true
+ },
+ {
+  "project": "h3",
+  "file": "src/utils/proxy.ts",
+  "line": 318,
+  "also_no_unsafe_type_assertion": true
+ },
+ {
+  "project": "h3",
+  "file": "src/utils/session.ts",
+  "line": 273,
+  "also_no_unsafe_type_assertion": true
+ },
+ {
+  "project": "h3",
+  "file": "src/utils/session.ts",
+  "line": 313,
+  "also_no_unsafe_type_assertion": true
+ },
+ {
+  "project": "zustand",
+  "file": "src/middleware/devtools.ts",
+  "line": 268,
+  "also_no_unsafe_type_assertion": true
+ },
+ {
+  "project": "zustand",
+  "file": "src/middleware/devtools.ts",
+  "line": 455,
+  "also_no_unsafe_type_assertion": true
+ },
+ {
+  "project": "zustand",
+  "file": "src/middleware/devtools.ts",
+  "line": 458,
+  "also_no_unsafe_type_assertion": true
+ },
+ {
+  "project": "zustand",
+  "file": "src/middleware/devtools.ts",
+  "line": 467,
+  "also_no_unsafe_type_assertion": true
+ },
+ {
+  "project": "zustand",
+  "file": "src/middleware/devtools.ts",
+  "line": 547,
+  "also_no_unsafe_type_assertion": true
+ },
+ {
+  "project": "zustand",
+  "file": "src/middleware/devtools.ts",
+  "line": 578,
+  "also_no_unsafe_type_assertion": false
+ },
+ {
+  "project": "zustand",
+  "file": "src/middleware/immer.ts",
+  "line": 81,
+  "also_no_unsafe_type_assertion": true
+ },
+ {
+  "project": "zustand",
+  "file": "src/middleware/persist.ts",
+  "line": 212,
+  "also_no_unsafe_type_assertion": true
+ },
+ {
+  "project": "zustand",
+  "file": "src/middleware/persist.ts",
+  "line": 292,
+  "also_no_unsafe_type_assertion": true
+ },
+ {
+  "project": "zustand",
+  "file": "src/middleware/persist.ts",
+  "line": 315,
+  "also_no_unsafe_type_assertion": true
+ },
+ {
+  "project": "zustand",
+  "file": "src/react/shallow.ts",
+  "line": 9,
+  "also_no_unsafe_type_assertion": true
+ },
+ {
+  "project": "immer",
+  "file": "src/core/proxy.ts",
+  "line": 86,
+  "also_no_unsafe_type_assertion": true
+ },
+ {
+  "project": "immer",
+  "file": "src/core/proxy.ts",
+  "line": 90,
+  "also_no_unsafe_type_assertion": true
+ },
+ {
+  "project": "immer",
+  "file": "src/core/proxy.ts",
+  "line": 93,
+  "also_no_unsafe_type_assertion": true
+ },
+ {
+  "project": "immer",
+  "file": "src/core/proxy.ts",
+  "line": 444,
+  "also_no_unsafe_type_assertion": true
+ },
+ {
+  "project": "immer",
+  "file": "src/plugins/patches.ts",
+  "line": 82,
+  "also_no_unsafe_type_assertion": true
+ },
+ {
+  "project": "immer",
+  "file": "src/plugins/patches.ts",
+  "line": 100,
+  "also_no_unsafe_type_assertion": true
+ },
+ {
+  "project": "radash",
+  "file": "src/async.ts",
+  "line": 130,
+  "also_no_unsafe_type_assertion": true
+ },
+ {
+  "project": "radash",
+  "file": "src/async.ts",
+  "line": 250,
+  "also_no_unsafe_type_assertion": true
+ },
+ {
+  "project": "radash",
+  "file": "src/async.ts",
+  "line": 307,
+  "also_no_unsafe_type_assertion": true
+ },
+ {
+  "project": "radash",
+  "file": "src/object.ts",
+  "line": 221,
+  "also_no_unsafe_type_assertion": true
+ },
+ {
+  "project": "radash",
+  "file": "src/object.ts",
+  "line": 222,
+  "also_no_unsafe_type_assertion": true
+ },
+ {
+  "project": "radash",
+  "file": "src/object.ts",
+  "line": 227,
+  "also_no_unsafe_type_assertion": true
+ },
+ {
+  "project": "radash",
+  "file": "src/object.ts",
+  "line": 250,
+  "also_no_unsafe_type_assertion": true
+ }
+]

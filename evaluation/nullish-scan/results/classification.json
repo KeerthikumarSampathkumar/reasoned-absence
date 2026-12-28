@@ -1,0 +1,322 @@
+[
+ {
+  "id": "C01",
+  "rule": "no-absent-cast",
+  "project": "zustand",
+  "file": "src/middleware/devtools.ts",
+  "line": 455,
+  "code": "setStateFromDevtools(action.state as PartialState)",
+  "class": "real risk",
+  "reason": "action.state comes from a devtools message parsed from JSON; `'state' in action` only checks the key, so {\"state\": null} reaches setState, and zustand's setState (src/vanilla.ts, line 76) replaces the whole store state with null."
+ },
+ {
+  "id": "C02",
+  "rule": "no-absent-cast",
+  "project": "radash",
+  "file": "src/object.ts",
+  "line": 250,
+  "code": "const key = segments.shift() as string",
+  "class": "false alarm",
+  "reason": "Inside `if (segments.length > 1)`, shift() cannot return undefined."
+ },
+ {
+  "id": "C03",
+  "rule": "no-absent-cast",
+  "project": "radash",
+  "file": "src/async.ts",
+  "line": 250,
+  "code": "return undefined as unknown as TResponse",
+  "class": "intended",
+  "reason": "Deliberately unreachable fallback (`/* istanbul ignore next */`) to satisfy the return type."
+ },
+ {
+  "id": "C04",
+  "rule": "no-absent-cast",
+  "project": "radash",
+  "file": "src/object.ts",
+  "line": 221,
+  "code": "if (current === null) return defaultValue as TDefault",
+  "class": "intended",
+  "reason": "get() returns undefined when no default is given; TDefault defaults to unknown, which allows it. An API choice."
+ },
+ {
+  "id": "C05",
+  "rule": "no-absent-cast",
+  "project": "h3",
+  "file": "src/middleware.ts",
+  "line": 147,
+  "code": "? (ret as PromiseLike<unknown>).then((resolved) =>",
+  "class": "false alarm",
+  "reason": "Guarded on the same line by `typeof ret?.then === \"function\"`."
+ },
+ {
+  "id": "C06",
+  "rule": "no-absent-cast",
+  "project": "radash",
+  "file": "src/object.ts",
+  "line": 222,
+  "code": "if (current === undefined) return defaultValue as TDefault",
+  "class": "intended",
+  "reason": "Same as the line above: get() deliberately returns the possibly undefined default."
+ },
+ {
+  "id": "C07",
+  "rule": "no-absent-cast",
+  "project": "radash",
+  "file": "src/async.ts",
+  "line": 130,
+  "code": "result: result as K,",
+  "class": "intended",
+  "reason": "On error, tryit returns result undefined next to the error; the results list pairs them deliberately."
+ },
+ {
+  "id": "C08",
+  "rule": "no-absent-cast",
+  "project": "zustand",
+  "file": "src/middleware/devtools.ts",
+  "line": 458,
+  "code": "if (Object.keys(action.state as S).length !== 1) {",
+  "class": "real risk",
+  "reason": "With `store` set, nothing checks that the devtools message has a state: a message without one, or with \"state\": null, makes Object.keys throw."
+ },
+ {
+  "id": "C09",
+  "rule": "no-absent-cast",
+  "project": "radash",
+  "file": "src/object.ts",
+  "line": 227,
+  "code": "if (current === undefined) return defaultValue as TDefault",
+  "class": "intended",
+  "reason": "Same as the lines above: get() deliberately returns the possibly undefined default."
+ },
+ {
+  "id": "C10",
+  "rule": "no-absent-cast",
+  "project": "ofetch",
+  "file": "src/fetch.ts",
+  "line": 98,
+  "code": "globalOptions.defaults as unknown as FetchOptions<R, T>,",
+  "class": "intended",
+  "reason": "resolveFetchOptions declares `defaults: FetchOptions | undefined` and handles undefined; the cast is unnecessary but harmless."
+ },
+ {
+  "id": "C11",
+  "rule": "no-absent-cast",
+  "project": "zustand",
+  "file": "src/middleware/devtools.ts",
+  "line": 467,
+  "code": "const stateFromDevtools = (action.state as S)[store]",
+  "class": "false alarm",
+  "reason": "Not reachable with undefined: Object.keys on the line before would already have thrown (that line is counted as a real risk)."
+ },
+ {
+  "id": "C12",
+  "rule": "no-absent-cast",
+  "project": "zustand",
+  "file": "src/react/shallow.ts",
+  "line": 9,
+  "code": "? (prev.current as U)",
+  "class": "false alarm",
+  "reason": "prev.current is returned only when shallow() says it equals next, which has type U."
+ },
+ {
+  "id": "C13",
+  "rule": "no-absent-cast",
+  "project": "immer",
+  "file": "src/plugins/patches.ts",
+  "line": 100,
+  "code": "(state.parent_ as ProxyArrayState).allIndicesReassigned_",
+  "class": "false alarm",
+  "reason": "state.parent_ is asserted present (`state.parent_!`) on the line before; an invariant the types don't express."
+ },
+ {
+  "id": "C14",
+  "rule": "no-absent-cast",
+  "project": "immer",
+  "file": "src/plugins/patches.ts",
+  "line": 82,
+  "code": "const setParent = state.parent_ as SetState",
+  "class": "false alarm",
+  "reason": "Same invariant: state.parent_! is used on the line before."
+ },
+ {
+  "id": "C15",
+  "rule": "no-absent-cast",
+  "project": "h3",
+  "file": "src/rules/compiler/codegen.ts",
+  "line": 161,
+  "code": "for (const [key, item] of Object.entries(value as object)) {",
+  "class": "false alarm",
+  "reason": "null returns earlier in the function and undefined never reaches this branch (its prototype would be undefined)."
+ },
+ {
+  "id": "C16",
+  "rule": "no-absent-cast",
+  "project": "h3",
+  "file": "src/handler.ts",
+  "line": 275,
+  "code": "((handler as H3Core).constructor as Partial<Pick<typeof H3Core, \"~h3\">> | undefined)?.[\"~h3\"]",
+  "class": "false alarm",
+  "reason": "Guarded on the line before by `typeof (handler as H3Core)?.handler === \"function\"`."
+ },
+ {
+  "id": "C17",
+  "rule": "no-absent-cast",
+  "project": "h3",
+  "file": "src/middleware.ts",
+  "line": 168,
+  "code": "return (input as FetchableObject).fetch(event.req);",
+  "class": "false alarm",
+  "reason": "Inside a closure created only after `typeof (input as FetchableObject)?.fetch === \"function\"`; the narrowing is lost in the closure, not the check."
+ },
+ {
+  "id": "U01",
+  "rule": "no-absent-in-unknown",
+  "project": "immer",
+  "file": "src/core/immerClass.ts",
+  "line": 122,
+  "code": "if (result === NOTHING) result = undefined",
+  "class": "intended",
+  "reason": "Immer's NOTHING sentinel deliberately becomes undefined."
+ },
+ {
+  "id": "U02",
+  "rule": "no-absent-in-unknown",
+  "project": "superjson",
+  "file": "src/transformer.ts",
+  "line": 407,
+  "code": "value: transformer.serialize(value),",
+  "class": "intended",
+  "reason": "A custom transformer's output is stored as given; undefined is a legal output."
+ },
+ {
+  "id": "U03",
+  "rule": "no-absent-in-unknown",
+  "project": "immer",
+  "file": "src/core/proxy.ts",
+  "line": 445,
+  "code": "proxyState.childKey_ = proxyState.childDraft_ = undefined",
+  "class": "intended",
+  "reason": "Clearing two bookkeeping fields after use."
+ },
+ {
+  "id": "U04",
+  "rule": "no-absent-in-unknown",
+  "project": "ky",
+  "file": "source/utils/merge.ts",
+  "line": 426,
+  "code": "searchParameters = undefined;",
+  "class": "intended",
+  "reason": "Explicit undefined removes searchParams, as the comment says."
+ },
+ {
+  "id": "U05",
+  "rule": "no-absent-in-unknown",
+  "project": "h3",
+  "file": "src/error.ts",
+  "line": 200,
+  "code": "this.cause = details;",
+  "class": "intended",
+  "reason": "The error cause is optional."
+ },
+ {
+  "id": "U06",
+  "rule": "no-absent-in-unknown",
+  "project": "immer",
+  "file": "src/core/proxy.ts",
+  "line": 95,
+  "code": "childDraft_: undefined,",
+  "class": "intended",
+  "reason": "Initialising a field that is set later."
+ },
+ {
+  "id": "U07",
+  "rule": "no-absent-in-unknown",
+  "project": "remeda",
+  "file": "packages/remeda/src/prop.ts",
+  "line": 536,
+  "code": "let output: unknown = data;",
+  "class": "intended",
+  "reason": "Starting value for a property walk that checks for null and undefined on the next line."
+ },
+ {
+  "id": "U08",
+  "rule": "no-absent-in-unknown",
+  "project": "remeda",
+  "file": "packages/remeda/src/internal/lazyControl.ts",
+  "line": 41,
+  "code": "value: undefined,",
+  "class": "intended",
+  "reason": "Initialising an empty slot."
+ },
+ {
+  "id": "U09",
+  "rule": "no-absent-in-unknown",
+  "project": "h3",
+  "file": "src/utils/internal/validate.ts",
+  "line": 234,
+  "code": "details?.data === undefined",
+  "class": "false alarm",
+  "reason": "In this branch details?.data is not undefined; the type still includes it."
+ },
+ {
+  "id": "U10",
+  "rule": "no-absent-in-unknown",
+  "project": "radash",
+  "file": "src/async.ts",
+  "line": 129,
+  "code": "error,",
+  "class": "intended",
+  "reason": "error is undefined on success, by design of the results list."
+ },
+ {
+  "id": "U11",
+  "rule": "no-absent-in-unknown",
+  "project": "h3",
+  "file": "src/utils/request.ts",
+  "line": 29,
+  "code": "cache._url = undefined;",
+  "class": "intended",
+  "reason": "Deliberately shadows _url with undefined, as the comment says."
+ },
+ {
+  "id": "U12",
+  "rule": "no-absent-in-unknown",
+  "project": "h3",
+  "file": "src/utils/json-rpc.ts",
+  "line": 572,
+  "code": "error.data = data;",
+  "class": "intended",
+  "reason": "data is null here at most, which is a valid JSON-RPC value."
+ },
+ {
+  "id": "U13",
+  "rule": "no-absent-in-unknown",
+  "project": "h3",
+  "file": "src/error.ts",
+  "line": 236,
+  "code": "data: unhandled ? undefined : this.data,",
+  "class": "intended",
+  "reason": "data is deliberately left out of unhandled errors."
+ },
+ {
+  "id": "U14",
+  "rule": "no-absent-in-unknown",
+  "project": "h3",
+  "file": "src/error.ts",
+  "line": 199,
+  "code": "super(message, { cause: details });",
+  "class": "intended",
+  "reason": "The error cause is optional."
+ },
+ {
+  "id": "U15",
+  "rule": "no-absent-in-unknown",
+  "project": "superjson",
+  "file": "src/transformer.ts",
+  "line": 396,
+  "code": "value: symbolRule.transform(value, superJson),",
+  "class": "intended",
+  "reason": "A symbol's description may be undefined; deserialising uses the registry id, not this value."
+ }
+]
