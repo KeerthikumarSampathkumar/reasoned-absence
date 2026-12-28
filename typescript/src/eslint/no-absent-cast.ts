@@ -1,5 +1,5 @@
 import type { Rule } from "eslint";
-import { TYPE_AWARE_DOCS_URL, typeTools } from "./types.js";
+import { NULLISH_SCHEMA, TYPE_AWARE_DOCS_URL, nullishOption, typeTools } from "./types.js";
 import type { AnyNode } from "./util.js";
 
 /**
@@ -16,7 +16,7 @@ const rule: Rule.RuleModule = {
       description: "Disallow type assertions that remove a possible Absent from a value's type",
       url: TYPE_AWARE_DOCS_URL,
     },
-    schema: [],
+    schema: NULLISH_SCHEMA as unknown as Rule.RuleMetaData["schema"],
     messages: {
       cast:
         "This cast hides that the value may be absent ({{from}}). Handle the absence first with " +
@@ -25,7 +25,7 @@ const rule: Rule.RuleModule = {
   },
 
   create(context) {
-    const tools = typeTools(context, "no-absent-cast");
+    const tools = typeTools(context, "no-absent-cast", nullishOption(context));
     const check = (node: AnyNode) => {
       if (!tools.mayBeAbsent(node.expression)) return;
       if (tools.mayBeAbsent(node)) return; // the target keeps the absence

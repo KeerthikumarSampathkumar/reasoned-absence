@@ -26,7 +26,7 @@ export const rules: Record<string, Rule.RuleModule> = {
 };
 
 const plugin: ESLint.Plugin & { configs: { recommended: Linter.Config; recommendedTypeChecked: Linter.Config } } = {
-  meta: { name: "reasoned-absence/eslint", version: "0.5.0" },
+  meta: { name: "reasoned-absence/eslint", version: "0.6.0" },
   rules,
   configs: { recommended: {}, recommendedTypeChecked: {} },
 };

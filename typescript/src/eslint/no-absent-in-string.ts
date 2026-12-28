@@ -1,5 +1,5 @@
 import type { Rule } from "eslint";
-import { TYPE_AWARE_DOCS_URL, typeTools } from "./types.js";
+import { NULLISH_SCHEMA, TYPE_AWARE_DOCS_URL, nullishOption, typeTools } from "./types.js";
 import type { AnyNode } from "./util.js";
 
 /**
@@ -15,7 +15,7 @@ const rule: Rule.RuleModule = {
       description: "Disallow possibly absent values in string concatenation and template literals",
       url: TYPE_AWARE_DOCS_URL,
     },
-    schema: [],
+    schema: NULLISH_SCHEMA as unknown as Rule.RuleMetaData["schema"],
     messages: {
       inString:
         "This value may be absent, and would become text here. Handle the absence first with match, " +
@@ -24,7 +24,7 @@ const rule: Rule.RuleModule = {
   },
 
   create(context) {
-    const tools = typeTools(context, "no-absent-in-string");
+    const tools = typeTools(context, "no-absent-in-string", nullishOption(context));
     const isStringish = (node: AnyNode): boolean => {
       if (node.type === "Literal" && typeof node.value === "string") return true;
       if (node.type === "TemplateLiteral") return true;

@@ -1,5 +1,5 @@
 import type { Rule } from "eslint";
-import { TYPE_AWARE_DOCS_URL, typeTools } from "./types.js";
+import { NULLISH_SCHEMA, TYPE_AWARE_DOCS_URL, nullishOption, typeTools } from "./types.js";
 import type { AnyNode } from "./util.js";
 
 // TypeScript's TypeFlags.Any and TypeFlags.Unknown. Read from the type's flags so that this
@@ -23,7 +23,7 @@ const rule: Rule.RuleModule = {
       description: "Disallow storing possibly absent values where the type is unknown or any",
       url: TYPE_AWARE_DOCS_URL,
     },
-    schema: [],
+    schema: NULLISH_SCHEMA as unknown as Rule.RuleMetaData["schema"],
     messages: {
       intoUnknown:
         "This value may be absent, and storing it where the type is {{type}} hides that. Handle the " +
@@ -32,7 +32,7 @@ const rule: Rule.RuleModule = {
   },
 
   create(context) {
-    const tools = typeTools(context, "no-absent-in-unknown");
+    const tools = typeTools(context, "no-absent-in-unknown", nullishOption(context));
     const looseName = (type: AnyNode): string | null => {
       if (!type || !(type.flags & ANY_OR_UNKNOWN)) return null;
       return type.flags & 1 ? "any" : "unknown";

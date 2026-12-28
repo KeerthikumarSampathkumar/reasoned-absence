@@ -21,8 +21,29 @@ export interface TypeTools {
 
 const ABSENT_FILE = /(reasoned-absence[\\/]|[\\/]absent\.(d\.)?ts$)/;
 
-/** Type information for a rule; throws a clear error if it is not configured. */
-export function typeTools(context: Rule.RuleContext, ruleName: string): TypeTools {
+// TypeScript's TypeFlags.Undefined and TypeFlags.Null, read from the type's flags so that this
+// package does not import TypeScript at run time.
+const NULLISH = 32768 | 65536;
+
+/** The opt-in "nullish" mode of a rule's options (version 0.6.0; see the README). */
+export const NULLISH_SCHEMA = [
+  {
+    type: "object",
+    properties: { nullish: { type: "boolean" } },
+    additionalProperties: false,
+  },
+] as const;
+
+/** True if the rule was configured with `{ nullish: true }`. */
+export const nullishOption = (context: Rule.RuleContext): boolean =>
+  (context.options[0] as { nullish?: boolean } | undefined)?.nullish === true;
+
+/**
+ * Type information for a rule; throws a clear error if it is not configured. With `nullish`,
+ * "may be absent" also covers types that are, or include, null or undefined (not any, unknown
+ * or void).
+ */
+export function typeTools(context: Rule.RuleContext, ruleName: string, nullish = false): TypeTools {
   const services = (context.sourceCode as unknown as { parserServices?: AnyNode }).parserServices;
   if (!services?.program || !services.esTreeNodeToTSNodeMap) {
     throw new Error(
@@ -44,6 +65,7 @@ export function typeTools(context: Rule.RuleContext, ruleName: string): TypeTool
     if (!type) return false;
     if (type.isUnion?.()) return type.types.some(typeMayBeAbsent);
     if (type.isIntersection?.()) return type.types.some(typeMayBeAbsent);
+    if (nullish && type.flags & NULLISH) return true;
     return isAbsentType(type);
   };
 
