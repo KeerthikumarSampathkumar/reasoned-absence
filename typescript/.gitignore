@@ -1,0 +1,7 @@
+node_modules/
+dist/
+build/
+fuzz/generated.ts
+fuzz/meta.json
+fuzz/tsc-output.txt
+*.tgz
