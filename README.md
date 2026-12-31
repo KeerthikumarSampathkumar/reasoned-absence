@@ -88,7 +88,7 @@ Please open an issue, or email the author. See [CONTRIBUTING.md](CONTRIBUTING.md
 
 ## Citing
 
-Sampathkumar, K. (2026). *Reasoned Absence: null values that carry a reason and an origin* (Version 0.5.0). Zenodo. https://doi.org/10.5281/zenodo.25322354
+Sampathkumar, K. (2026). *Reasoned Absence: null values that carry a reason and an origin* (Version 0.6.0). Zenodo. https://doi.org/10.5281/zenodo.25716329
 
 To cite all versions, use https://doi.org/10.5281/zenodo.25045018, which always resolves to the newest release.
 
